@@ -1,345 +1,534 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GAME LAB — Doomsday: Last Survivors</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d10">
+<title>GAME LAB — Каталог аккаунтов Doomsday: Last Survivors</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{background:#07070b;color:#e8e2d6;font-family:'Segoe UI',Arial,sans-serif;overflow-x:hidden}
-.bg-layer{position:fixed;inset:0;background:url('https://i.postimg.cc/Rh1vFnnb/photo-2026-12-24-01-58-03.jpg') center/cover no-repeat;opacity:.38;z-index:-2}
-.veil{position:fixed;inset:0;background:linear-gradient(180deg,rgba(5,5,10,.5),rgba(5,5,10,.78));z-index:-1}
-#embers{position:fixed;inset:0;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:14px 12px 60px}
-header{text-align:center;padding:16px 0 8px}
-.joy{font-size:38px;filter:drop-shadow(0 0 12px rgba(255,150,40,.7))}
-.logo{font-size:42px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#f7e2a0 0%,#e0a63c 38%,#7a5220 55%,#f2cd77 78%,#9a6a24 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,150,40,.35))}
-.by{color:#c9b06a;font-size:13px;margin-top:2px;letter-spacing:1px}
-.sub{color:#8f8898;font-size:13px;margin-top:4px}
-.lang-row{display:flex;gap:8px;justify-content:center;margin:12px 0}
-.lang-row button{background:rgba(30,26,20,.7);border:1px solid rgba(255,170,60,.3);color:#d8c68e;padding:5px 14px;border-radius:20px;cursor:pointer;font-weight:700}
-.lang-row button.on{background:#e0a63c;color:#1a1208;border-color:#e0a63c}
-#filterToggle{width:100%;padding:10px;background:rgba(30,26,20,.85);border:1px solid rgba(255,170,60,.35);color:#e8c984;font-size:14px;border-radius:10px;cursor:pointer;font-weight:700}
-#filters{margin-top:8px;background:rgba(18,16,22,.92);border:1px solid rgba(255,170,60,.2);border-radius:12px;padding:12px}
-#filters.hidden{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 10px;border-radius:16px;border:1px solid rgba(255,170,60,.35);background:rgba(40,32,24,.6);color:#e8d7a8;font-size:12px;cursor:pointer}
-.chip.on{background:#e0a63c;color:#1a1208;font-weight:700}
-.btn-wide{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(255,200,80,.55);background:linear-gradient(180deg,rgba(60,42,20,.7),rgba(30,22,12,.7));color:#f3d68a;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 0 12px rgba(255,160,40,.15)}
-.btn-wide.on{background:linear-gradient(180deg,#f2c35a,#c98a2e);color:#241605;box-shadow:0 0 18px rgba(255,170,50,.55)}
-.btn-wide.top{border-color:rgba(120,220,255,.4);color:#bfe6ff;background:linear-gradient(180deg,rgba(30,45,60,.7),rgba(15,22,30,.7))}
-.btn-wide.top.on{background:linear-gradient(180deg,#7fc4ff,#3b82c4);color:#08131f;box-shadow:0 0 18px rgba(120,200,255,.5)}
-.prow{display:flex;gap:8px;margin-top:8px;align-items:center}
-.prow label{color:#b7a987;font-size:12px;white-space:nowrap}
-.prow input{flex:1;min-width:0;background:rgba(40,34,26,.8);border:1px solid rgba(255,170,60,.3);color:#f0e4c8;padding:8px;border-radius:8px;font-size:13px}
-.srow{margin-top:10px}
-.slabel{display:flex;justify-content:space-between;color:#b7a987;font-size:12px}
-.slabel b{color:#f0d492}
-input[type=range]{width:100%;accent-color:#e0a63c;margin-top:4px}
-.trow{display:flex;gap:8px;margin-top:10px;align-items:center}
-.trow select{flex:1;background:rgba(40,34,26,.8);border:1px solid rgba(255,170,60,.3);color:#f0e4c8;padding:8px;border-radius:8px;font-size:13px}
-.cur{display:flex;border:1px solid #e0a63c;border-radius:10px;overflow:hidden;box-shadow:0 0 10px rgba(255,160,40,.25)}
-.cur button{padding:8px 14px;background:transparent;border:none;color:#d8c68e;font-weight:800;cursor:pointer;font-size:14px}
-.cur button.on{background:#e0a63c;color:#1a1208}
-.reset{margin-top:10px;width:100%;padding:8px;background:transparent;border:1px dashed rgba(255,170,60,.4);color:#c9b47e;border-radius:8px;cursor:pointer;font-size:12px}
-#status{text-align:center;color:#c98a5a;padding:20px 0;font-size:14px}
-#found{text-align:center;color:#8f8898;font-size:12px;margin-top:10px}
-#grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-@media(min-width:640px){#grid{grid-template-columns:1fr 1fr}}
-.card{background:rgba(20,17,24,.86);border:1px solid rgba(255,170,60,.28);border-radius:14px;padding:11px 12px;backdrop-filter:blur(5px);box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.lot{font-weight:900;font-size:17px;color:#f3d68a}
-.tp{font-weight:800;font-size:13px;color:#ffb45e;background:rgba(255,140,40,.14);border:1px solid rgba(255,150,60,.45);padding:3px 9px;border-radius:12px;text-shadow:0 0 8px rgba(255,140,40,.6)}
-.crown{font-size:16px}.topb{font-size:15px}
-.types{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tb{font-size:11.5px;padding:3px 8px;border-radius:12px;background:rgba(80,60,30,.5);border:1px solid rgba(255,180,80,.3);color:#ead9ac}
-.specs{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12.5px;color:#cfc4ae}
-.specs b{color:#efe3c6;font-weight:700}
-.dsc{margin-top:7px;font-size:12px;color:#a89f90;line-height:1.4}
-.pr{display:flex;align-items:baseline;gap:8px;margin-top:9px;flex-wrap:wrap}
-.price{font-size:21px;font-weight:900;color:#7fe08a;text-shadow:0 0 10px rgba(120,255,140,.35)}
-.old{color:#8a8394;text-decoration:line-through;font-size:13px}
-.disc{background:#d84a3a;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:10px}
-.video{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:9px;padding:8px;border-radius:9px;text-decoration:none;color:#ffd28a;background:rgba(255,130,40,.12);border:1px solid rgba(255,150,60,.55);font-weight:800;font-size:13px;box-shadow:0 0 12px rgba(255,130,40,.25);text-shadow:0 0 8px rgba(255,140,50,.5)}
-.buy{display:block;margin-top:8px;padding:11px;border-radius:10px;text-align:center;text-decoration:none;background:linear-gradient(180deg,#3fae62,#2c7d45);color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(40,180,90,.3)}
-.reviews{display:block;margin-top:16px;padding:12px;border-radius:10px;text-align:center;text-decoration:none;background:rgba(40,60,90,.4);border:1px solid rgba(120,170,255,.35);color:#bcd6ff;font-weight:700}
-footer{margin-top:26px;text-align:center;color:#6f6878;font-size:11px}
+:root{--bg:#0b0d10;--card:#14181d;--line:#2b323b;--gold:#f0b429;--orange:#ff7a1a;--txt:#e8e6df;--dim:#9aa3ad}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+#bgLayer{position:fixed;inset:0;background:url(https://i.postimg.cc/Rh1vFnnb/photo-2026-12-24-01-58-03.jpg) center/cover no-repeat;opacity:.38;z-index:0}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,120,30,.10),transparent 55%),linear-gradient(rgba(8,10,13,.55),rgba(8,10,13,.80))}
+#embers{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ember{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,#ffd27a,#ff7a1a 60%,rgba(255,122,26,0))}
+@keyframes rise{to{transform:translateY(-108vh)}}
+@keyframes flick{from{opacity:.12}to{opacity:.95}}
+header{position:relative;z-index:2;text-align:center;padding:26px 12px 8px}
+.logo{font-size:34px;line-height:1}
+.gl-title{display:inline-block;vertical-align:middle;margin-left:8px;font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff6cf 0%,#f5d67b 25%,#8a6a1f 48%,#ffe9a8 62%,#5c470f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(240,180,41,.35))}
+.by{color:#cbb26a;letter-spacing:2px;font-size:13px;margin-top:2px}
+.subtitle{color:var(--dim);font-size:13px;margin-top:4px}
+.head-actions{margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.reviews-btn{display:inline-block;padding:7px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;font-size:13px;font-weight:700;background:rgba(240,180,41,.08)}
+.reviews-btn:hover{background:rgba(240,180,41,.18)}
+.lang-btns{display:flex;gap:4px}
+.lang-btn{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;font-size:12px;font-weight:700}
+.lang-btn.on{color:#141414;background:var(--gold);border-color:var(--gold)}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:0 12px 70px}
+#filterToggle{width:100%;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(17,20,25,.9);color:var(--txt);font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px}
+#filterToggle .chev{transition:transform .2s;color:var(--gold)}
+#filterToggle.closed .chev{transform:rotate(-90deg)}
+#filterPanel{background:rgba(17,20,25,.88);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0 4px}
+#filterPanel.hidden{display:none}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--txt);cursor:pointer;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--gold);color:#141414;border-color:var(--gold);font-weight:700}
+.tgl{padding:7px 14px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);cursor:pointer;font-size:13px;font-weight:700}
+.tgl.on{background:var(--gold);color:#141414;box-shadow:0 0 14px rgba(240,180,41,.45)}
+.lbl{color:var(--dim);font-size:13px;white-space:nowrap}
+.inp{background:#0d1014;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:8px 10px;width:105px;font-size:14px}
+.inp:focus{outline:none;border-color:var(--gold)}
+select.inp{width:auto;min-width:170px}
+.reset{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;font-size:13px}
+.reset:hover{color:var(--txt);border-color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.card{background:linear-gradient(180deg,#171b21,#12151a);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.whale{border-color:rgba(240,180,41,.55);box-shadow:0 0 18px rgba(240,180,41,.12)}
+.row1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lot{font-weight:800;font-size:16px}
+.tp{color:#ffb35c;font-weight:700;font-size:13px;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.4);padding:3px 9px;border-radius:999px;box-shadow:0 0 10px rgba(255,122,26,.25);white-space:nowrap}
+.bdg{font-size:12px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.bdg.whale{color:var(--gold);border-color:rgba(240,180,41,.5);background:rgba(240,180,41,.1)}
+.bdg.top{color:#ffd66b;border-color:rgba(255,214,107,.5);background:rgba(255,214,107,.1)}
+.types{display:flex;flex-wrap:wrap;gap:6px}
+.tbadge{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);white-space:nowrap}
+.specs{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:#c8d0d9}
+.spec{white-space:nowrap}
+.priceRow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.price{font-size:20px;font-weight:800;color:#ffd66b}
+.old{text-decoration:line-through;color:#7d8590;font-size:13px}
+.disc{background:#c0392b;color:#fff;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:800}
+.desc{font-size:13px;color:var(--dim);line-height:1.4;word-break:break-word}
+.video-btn{display:block;text-align:center;background:linear-gradient(180deg,#ff8c2e,#e0610c);color:#fff;font-weight:800;padding:10px;border-radius:10px;text-decoration:none;font-size:14px;box-shadow:0 0 16px rgba(255,122,26,.35);border:1px solid rgba(255,170,90,.6)}
+.video-btn:hover{filter:brightness(1.12)}
+.buy-btn{display:block;text-align:center;background:var(--gold);color:#141414;font-weight:800;padding:10px;border-radius:10px;text-decoration:none;font-size:14px}
+.buy-btn:hover{filter:brightness(1.08)}
+#status{text-align:center;color:var(--dim);padding:30px 10px;font-size:14px}
+footer{position:relative;z-index:2;text-align:center;color:#5c646d;font-size:12px;padding:16px 0 26px}
 </style>
 </head>
 <body>
-<div class="bg-layer"></div>
-<div class="veil"></div>
-<canvas id="embers"></canvas>
-<div class="wrap">
+<div id="bgLayer"></div>
+<div id="veil"></div>
+<div id="embers"></div>
 <header>
-  <div class="joy">🎮</div>
-  <h1 class="logo">GAME LAB</h1>
-  <div class="by">от Mr Freeman</div>
-  <div class="sub" data-i="subtitle">Каталог аккаунтов Doomsday: Last Survivors</div>
+  <div class="logo">🎮<span class="gl-title">GAME LAB</span></div>
+  <div class="by" data-i="from"></div>
+  <div class="subtitle" data-i="appSub"></div>
+  <div class="head-actions">
+    <a id="reviewsBtn" class="reviews-btn" target="_blank" rel="noopener">💬 <span data-i="reviews"></span></a>
+    <div class="lang-btns">
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="it">IT</button>
+    </div>
+  </div>
 </header>
-<div class="lang-row">
-  <button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="it">IT</button>
-</div>
-<button id="filterToggle" data-i="filters">⚙️ Фильтры</button>
-<div id="filters">
-  <div class="chips" id="chips"></div>
-  <button class="btn-wide" id="fWhaleBtn" data-i="onlyWhales">👑 Только киты</button>
-  <button class="btn-wide top" id="fTopBtn" data-i="onlyTop">🏆 Топ цена/качество</button>
-  <div class="prow"><label data-i="priceFrom">Цена от</label><input id="fFrom" type="number" inputmode="numeric"><label data-i="priceTo">до</label><input id="fTo" type="number" inputmode="numeric"></div>
-  <div class="srow"><div class="slabel"><span data-i="heroMax">Сила героя до</span> <b id="heroVal"></b></div><input type="range" id="fHero" min="0" max="12.7" step="0.1" value="12.7"></div>
-  <div class="srow"><div class="slabel"><span data-i="beastMax">Сила зверя до</span> <b id="beastVal"></b></div><input type="range" id="fBeast" min="0" max="11.5" step="0.1" value="11.5"></div>
-  <div class="trow"><select id="sort"></select><div class="cur"><button id="curRub" class="on">₽</button><button id="curUsd">$</button></div></div>
-  <button class="reset" id="resetBtn" data-i="reset">Сбросить фильтры</button>
-</div>
-<div id="found"></div>
-<div id="status"></div>
-<div id="grid"></div>
-<a class="reviews" href="https://t.me/RuDoomsdayChat" target="_blank" rel="noopener"><span data-i="reviews">💬 Отзывы</span></a>
-<footer>GAME LAB · Mr Freeman · Doomsday: Last Survivors</footer>
-</div>
+<main>
+  <button id="filterToggle"><span data-i="filters"></span><span class="chev">▾</span></button>
+  <section id="filterPanel">
+    <div class="frow" id="typeChips"></div>
+    <div class="frow">
+      <button class="tgl" id="whaleBtn"></button>
+      <button class="tgl" id="topBtn"></button>
+    </div>
+    <div class="frow">
+      <span class="lbl" data-i="priceFrom"></span>
+      <input class="inp" id="priceMin" type="number" min="0" inputmode="numeric">
+      <span class="lbl" data-i="priceTo"></span>
+      <input class="inp" id="priceMax" type="number" min="0" inputmode="numeric">
+      <span class="lbl" data-i="heroFrom"></span>
+      <input class="inp" id="heroMin" type="number" min="0" inputmode="numeric">
+      <span class="lbl" data-i="beastFrom"></span>
+      <input class="inp" id="beastMin" type="number" min="0" inputmode="numeric">
+    </div>
+    <div class="frow">
+      <span class="lbl" data-i="sort"></span>
+      <select class="inp" id="sortSel">
+        <option value="power" data-i="sortPower"></option>
+        <option value="cheap" data-i="sortCheap"></option>
+        <option value="exp" data-i="sortExp"></option>
+        <option value="disc" data-i="sortDisc"></option>
+      </select>
+      <span class="lbl" id="curWrap">
+        <button class="chip cur" data-cur="rub">₽</button>
+        <button class="chip cur" data-cur="usd">$</button>
+      </span>
+      <button class="reset" id="resetBtn" data-i="reset"></button>
+    </div>
+  </section>
+  <div id="catalog" class="grid"></div>
+  <div id="status"></div>
+</main>
+<footer>GAME LAB © <span data-i="from"></span></footer>
 <script>
-const SELLER_USERNAME='MrFreeman_DLS';
-const SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSSG7Q5eSX78C4Zr7EGhLeLDWqp_3R3u69zwjEKU35NgqNz-RiOeuFxGb--dSdbiIAayXtaUuUEHszp/pub?output=tsv';
-const REVIEWS_URL='https://t.me/RuDoomsdayChat';
-const RATE=95;
-const HERO_MAX=12.7e6, BEAST_MAX=11.5e6;
+const CONFIG = {
+  SHEET_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSG7Q5eSX78C4Zr7EGhLeLDWqp_3R3u69zwjEKU35NgqNz-RiOeuFxGb--dSdbiIAayXtaUuUEHszp/pub?output=tsv',
+  SELLER: 'MrFreeman_DLS',
+  REVIEWS_URL: 'https://t.me/RuDoomsdayChat',
+  BG_URL: 'https://i.postimg.cc/Rh1vFnnb/photo-2026-12-24-01-58-03.jpg',
+  USD_RATE: 95
+};
 
-const I18N={
-ru:{subtitle:"Каталог аккаунтов Doomsday: Last Survivors",filters:"⚙️ Фильтры",onlyWhales:"👑 Только киты",onlyTop:"🏆 Топ цена/качество",priceFrom:"Цена от",priceTo:"до",heroMax:"Сила героя до",beastMax:"Сила зверя до",sortPower:"Мощные сверху",sortCheap:"Дешёвые сверху",sortExp:"Дорогие сверху",sortDisc:"Со скидкой",reset:"Сбросить фильтры",buy:"Купить",video:"▶ Смотреть обзор",reviews:"💬 Отзывы",loading:"Загрузка каталога…",loadErr:"Не удалось загрузить каталог. Проверьте ссылку на таблицу.",empty:"Ничего не найдено — измените фильтры",bound:"🔒 Привязан",unbound:"🔓 Отвязан",heroP:"Сила героя",beastP:"Сила зверя",trsp:"Цех",skinsWord:"обл.",lots:"лотов",found:"Найдено"},
-en:{subtitle:"Doomsday: Last Survivors account catalog",filters:"⚙️ Filters",onlyWhales:"👑 Whales only",onlyTop:"🏆 Best value",priceFrom:"Price from",priceTo:"to",heroMax:"Hero power up to",beastMax:"Beast power up to",sortPower:"Strongest first",sortCheap:"Cheapest first",sortExp:"Most expensive first",sortDisc:"With discount",reset:"Reset filters",buy:"Buy",video:"▶ Watch review",reviews:"💬 Reviews",loading:"Loading catalog…",loadErr:"Failed to load the catalog. Check the table link.",empty:"Nothing found — change the filters",bound:"🔒 Bound",unbound:"🔓 Unbound",heroP:"Hero power",beastP:"Beast power",trsp:"Transport",skinsWord:"skins",lots:"lots",found:"Found"},
-it:{subtitle:"Catalogo account Doomsday: Last Survivors",filters:"⚙️ Filtri",onlyWhales:"👑 Solo balene",onlyTop:"🏆 Miglior rapporto",priceFrom:"Prezzo da",priceTo:"a",heroMax:"Potenza eroe fino a",beastMax:"Potenza bestia fino a",sortPower:"Più forti prima",sortCheap:"Più economici prima",sortExp:"Più costosi prima",sortDisc:"Con sconto",reset:"Azzera filtri",buy:"Acquista",video:"▶ Guarda il video",reviews:"💬 Recensioni",loading:"Caricamento…",loadErr:"Impossibile caricare il catalogo. Controlla il link alla tabella.",empty:"Nessun risultato — modifica i filtri",bound:"🔒 Legato",unbound:"🔓 Slegato",heroP:"Potenza eroe",beastP:"Potenza bestia",trsp:"Trasporto",skinsWord:"skin",lots:"lots",found:"Trovati"}};
+const T = {
+ru:{appSub:'Каталог аккаунтов Doomsday: Last Survivors',from:'от Mr Freeman',reviews:'Отзывы',filters:'Фильтры',reset:'Сбросить',all:'Все',onlyWhales:'👑 Только киты',onlyTop:'🏆 Топ цена/качество',priceFrom:'Цена от',priceTo:'до',heroFrom:'Сила героя от',beastFrom:'Сила зверя от',sort:'Сортировка',sortPower:'Сначала мощные',sortCheap:'Сначала дешёвые',sortExp:'Сначала дорогие',sortDisc:'Сначала со скидкой',error:'Не удалось загрузить каталог. Проверь публикацию таблицы (Файл → Поделиться → Опубликовать в интернете).',empty:'Ничего не найдено — ослабь фильтры',watch:'Смотреть обзор',buy:'Купить',buyMsg:'Привет! Хочу купить лот №',whaleB:'Кит',topB:'Топ',boundT:'Привязан',unboundT:'Отвязан',tPekh:'Пехота',tRider:'Райдер',tArch:'Лучники',tSiege:'Осада',tGarr:'Гарнизон',mln:'млн',ths:'тыс.'},
+en:{appSub:'Doomsday: Last Survivors account catalog',from:'by Mr Freeman',reviews:'Reviews',filters:'Filters',reset:'Reset',all:'All',onlyWhales:'👑 Whales only',onlyTop:'🏆 Best value',priceFrom:'Price from',priceTo:'to',heroFrom:'Hero power from',beastFrom:'Beast power from',sort:'Sort',sortPower:'Most powerful first',sortCheap:'Cheapest first',sortExp:'Most expensive first',sortDisc:'Best discount first',error:'Failed to load catalog. Check sheet publishing (File → Share → Publish to web).',empty:'Nothing found — loosen the filters',watch:'Watch review',buy:'Buy',buyMsg:'Hi! I want to buy lot #',whaleB:'Whale',topB:'Top',boundT:'Bound',unboundT:'Unbound',tPekh:'Infantry',tRider:'Rider',tArch:'Archers',tSiege:'Siege',tGarr:'Garrison',mln:'M',ths:'K'},
+it:{appSub:'Catalogo account Doomsday: Last Survivors',from:'di Mr Freeman',reviews:'Recensioni',filters:'Filtri',reset:'Azzera',all:'Tutti',onlyWhales:'👑 Solo whale',onlyTop:'🏆 Miglior rapporto',priceFrom:'Prezzo da',priceTo:'a',heroFrom:'Potere eroe da',beastFrom:'Potere bestia da',sort:'Ordina',sortPower:'Prima i più forti',sortCheap:'Prima i più economici',sortExp:'Prima i più costosi',sortDisc:'Prima gli scontati',error:'Impossibile caricare il catalogo. Controlla la pubblicazione del foglio (File → Condividi → Pubblica sul web).',empty:'Nessun risultato — allenta i filtri',watch:'Guarda il video',buy:'Compra',buyMsg:'Ciao! Voglio acquistare il lotto n.',whaleB:'Whale',topB:'Top',boundT:'Associato',unboundT:'Disassociato',tPekh:'Fanteria',tRider:'Rider',tArch:'Arcieri',tSiege:'Assedio',tGarr:'Guarnigione',mln:'M',ths:'K'}
+};
 
-const TYPE_I18N={"Пехота":["Пехота","Infantry","Fanteria"],"Райдер":["Райдер","Rider","Cavalieri"],"Лучники":["Лучники","Archers","Arcieri"],"Осада":["Осада","Siege","Assedio"],"Гарнизон":["Гарнизон","Garrison","Guarnigione"]};
-const TYPE_ICON={"Пехота":"⚔️","Райдер":"🐎","Лучники":"🏹","Осада":"💣","Гарнизон":"🏰"};
-const LANG_I={ru:0,en:1,it:2};
+const TYPE = {
+  pekh:{icon:'⚔️',key:'tPekh'},
+  rider:{icon:'🐎',key:'tRider'},
+  arch:{icon:'🏹',key:'tArch'},
+  siege:{icon:'💣',key:'tSiege'},
+  garr:{icon:'🏰',key:'tGarr'}
+};
+const TYPE_KEYS = Object.keys(TYPE);
 
-let ROWS=[],loaded=false;
-let lang=localStorage.getItem('gl_lang')||'ru';
-let cur=localStorage.getItem('gl_cur')||'rub';
-let fTypes=new Set(),fWhale=false,fTop=false,fFrom=null,fTo=null,fHero=12.7,fBeast=11.5,sortBy='power',foundN=0;
+let LANG = 'ru', CUR = 'rub';
+let LOTS = [];
+const F = {type:'', whale:false, top:false, priceMin:null, priceMax:null, heroMin:null, beastMin:null, sort:'power'};
 
-const $=s=>document.querySelector(s);
-const t=k=>I18N[lang][k]||k;
+function t(k){ return (T[LANG] && T[LANG][k]) || T.ru[k] || k; }
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-function toNum(v){
- if(v===null||v===undefined)return null;
- let s=String(v).replace(/\s|\u00a0|\u202f/g,'').replace(/[^0-9.,]/g,'');
- if(!s)return null;
- const hasDot=s.indexOf('.')>=0,hasComma=s.indexOf(',')>=0;
- if(hasDot&&hasComma){s=s.split('.').join('').replace(',','.');}
- else if(hasComma){const p=s.split(',');if(p.length>2||(p[1]&&p[1].length===3))s=p.join('');else s=s.replace(',','.');}
- else if(hasDot){const p=s.split('.');if(p.length>2||(p[1]&&p[1].length===3))s=p.join('');}
- if(!/^[0-9.]+$/.test(s))return null;
- const n=parseFloat(s);
- return isNaN(n)?null:n;
+function normHeader(h){
+  return String(h||'').toLowerCase().replace(/[\u00a0\s_\-—–«»"'\u2116]/g,'');
+}
+function canonKey(h){
+  const s = normHeader(h);
+  if(!s) return null;
+  if(s.startsWith('title')||s.startsWith('название')||s.includes('лотн')||s==='лот') return 'title';
+  if(s.startsWith('type')||s==='type') return 'type';
+  if(s.includes('тип')) return 'type';
+  if(s.includes('транспорт')||s.includes('цех')) return 'transport';
+  if(s.includes('общая')||s.includes('общсил')||s.includes('totalpower')||s==='мощь') return 'totalPower';
+  if(s.includes('героя')||s.includes('герй')||s.includes('hero')) return 'heroPower';
+  if(s.includes('зверя')||s.includes('beast')) return 'beastPower';
+  if(s.includes('начальна')||s.startsWith('start')) return 'startPrice';
+  if(s.includes('цена')||s.includes('price')) return 'priceRub';
+  if(s.includes('облик')||s.includes('skin')) return 'skins';
+  if(s.includes('привяз')||s.includes('bound')) return 'bound';
+  if(s==='топ'||s.includes('топ')||s.includes('top')) return 'top';
+  if(s.includes('видео')||s.includes('video')) return 'videoUrl';
+  if(s.includes('описан')||s.includes('desc')) return 'desc';
+  if(s.includes('кит')||s.includes('whale')) return 'isWhale';
+  return null;
 }
 
-function parsePower(v){
- if(!v)return null;
- const s=String(v).toLowerCase();
- let mult=1;
- if(/млн|миллион|(?:^|[^a-zа-яё])m(?![a-z])|(?:^|[^а-яё])м(?![а-яё])/.test(s))mult=1e6;
- else if(/тыс|тысяч|(?:^|[^a-zа-яё])k(?![a-z])|к(?![а-яё])/.test(s))mult=1e3;
- const n=toNum(s);
- return n===null?null:n*mult;
+function parseNumStr(s){
+  let n = s.replace(/[^0-9.,]/g,'');
+  if(!n) return NaN;
+  if(/^\d{1,3}(,\d{3})+$/.test(n)) n = n.replace(/,/g,'');
+  else n = n.replace(',', '.');
+  const v = parseFloat(n);
+  return isNaN(v) ? NaN : v;
+}
+function parsePower(str){
+  if(str===null||str===undefined) return NaN;
+  let s = String(str).toLowerCase().replace(/\u00a0/g,' ').trim();
+  if(!s || s==='—' || s==='-') return NaN;
+  let mult = 0;
+  if(/млн|kk/.test(s)) mult = 1e6;
+  else if(/тыс|тыщ/.test(s)) mult = 1e3;
+  else if(/m$|м$/.test(s)) mult = 1e6;
+  else if(/(^|[^a-zа-яё])(k|к)([^a-zа-яё]|$)/.test(s)) mult = 1e3;
+  const v = parseNumStr(s);
+  if(isNaN(v)) return NaN;
+  if(mult) return v*mult;
+  return v < 10000 ? v*1e6 : v;
+}
+function parsePrice(str){
+  if(str===null||str===undefined) return NaN;
+  let s = String(str).toLowerCase().replace(/[\u00a0\s]/g,'').replace(/[₽$]/g,'').trim();
+  if(!s || s==='—' || s==='-') return NaN;
+  let mult = 1;
+  if(/млн|kk/.test(s)) mult = 1e6;
+  else if(/тыс/.test(s)) mult = 1e3;
+  else if(/(^|[^a-zа-яё])(k|к)([^a-zа-яё]|$)/.test(s)) mult = 1e3;
+  const v = parseNumStr(s);
+  if(isNaN(v)) return NaN;
+  return v*mult;
+}
+function parseLotNo(title){
+  const m = String(title||'').match(/\d+/);
+  return m ? parseInt(m[0],10) : NaN;
+}
+function parseTypes(s){
+  const t = String(s||'').toLowerCase();
+  const out = [];
+  if(/пех|infantr|fanter/.test(t)) out.push('pekh');
+  if(/райд|rider|caval|кавал/.test(t)) out.push('rider');
+  if(/лучник|archer|arcier/.test(t)) out.push('arch');
+  if(/осад|siege|assedio/.test(t)) out.push('siege');
+  if(/гарниз|garrison|guarnig/.test(t)) out.push('garr');
+  return out;
+}
+function parseSkins(s){
+  return String(s||'').split(/[;,•|/]/).map(x=>x.trim()).filter(x=>x && x!=='—' && x!=='-');
+}
+function isYes(s){
+  const v = String(s||'').trim().toLowerCase();
+  if(!v) return false;
+  return !/^(нет|no|0|false|-|—)$/.test(v);
+}
+function parseBound(s){
+  const v = String(s||'').trim().toLowerCase();
+  if(/unbound|отвяз/.test(v)) return false;
+  if(/привяз|bound/.test(v)) return true;
+  return false;
+}
+function fixUrl(s){
+  const u = String(s||'').trim();
+  if(!u) return '';
+  if(/^https?:\/\//i.test(u)) return u;
+  return 'https://' + u;
+}
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function parseSheet(text){
+  const lines = text.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length) return [];
+  const headers = lines[0].split('\t').map(canonKey);
+  const rows = [];
+  for(let i=1;i<lines.length;i++){
+    const cells = lines[i].split('\t');
+    const row = {};
+    let joined = '';
+    headers.forEach((key,idx)=>{
+      const val = (cells[idx]||'').trim();
+      joined += ' ' + val.toLowerCase();
+      if(key && !(key in row)) row[key] = val;
+    });
+    if(/продан|продано|sold/.test(joined)) continue;
+    if(!row.title && !row.type && !row.priceRub) continue;
+    rows.push({
+      title: row.title || '',
+      lotNo: parseLotNo(row.title || ('' + i)),
+      types: parseTypes(row.type),
+      transport: row.transport || '',
+      heroPower: parsePower(row.heroPower),
+      beastPower: parsePower(row.beastPower),
+      totalPower: parsePower(row.totalPower),
+      skins: parseSkins(row.skins),
+      priceRub: parsePrice(row.priceRub),
+      startPrice: parsePrice(row.startPrice),
+      bound: parseBound(row.bound),
+      top: isYes(row.top),
+      whale: isYes(row.isWhale),
+      video: fixUrl(row.videoUrl),
+      desc: row.desc || ''
+    });
+  }
+  return rows;
 }
 
 function fmtPower(n){
- if(n===null||n===undefined)return '';
- if(n>=1e6){const v=Math.round(n/1e5)/10;return String(v).replace('.',',')+' млн';}
- if(n>=1e3)return Math.round(n/1e3)+'k';
- return String(Math.round(n));
-}
-
-function money(rub){
- if(cur==='rub')return Math.round(rub).toLocaleString('ru-RU')+' ₽';
- return '$'+Math.round(rub/RATE).toLocaleString('en-US');
-}
-
-function discPct(r){return r.start&&r.price&&r.start>r.price?Math.round((1-r.price/r.start)*100):0;}
-
-async function load(){
- const st=$('#status');st.textContent=t('loading');
- try{
-  const r=await fetch(SHEET_URL,{cache:'no-store'});
-  if(!r.ok)throw new Error('http');
-  const text=await r.text();
-  const lines=text.replace(/\r/g,'').split('\n').filter(l=>l.trim()!=='');
-  if(lines.length<2)throw new Error('empty');
-  const head=lines[0].split('\t').map(h=>h.trim().toLowerCase());
-  const idx={};head.forEach((h,i)=>{if(idx[h]===undefined)idx[h]=i;});
-  ROWS=[];
-  for(let i=1;i<lines.length;i++){
-   const c=lines[i].split('\t');
-   const g=k=>idx[k]!==undefined&&c[idx[k]]!==undefined?c[idx[k]].trim():'';
-   const title=g('title'),desc=g('desc');
-   if(/продан/i.test(title+' '+g('type')+' '+desc))continue;
-   const rawTypes=g('type').toLowerCase();
-   const types=[];
-   if(/пехот/.test(rawTypes))types.push('Пехота');
-   if(/райдер|кавалер/.test(rawTypes))types.push('Райдер');
-   if(/лучник|артиллер/.test(rawTypes))types.push('Лучники');
-   if(/осад/.test(rawTypes))types.push('Осада');
-   if(/гарнизон/.test(rawTypes))types.push('Гарнизон');
-   const hp=parsePower(g('heroPower')),bp=parsePower(g('beastPower'));
-   let tp=parsePower(g('totalPower'));
-   if(tp===null&&(hp!==null||bp!==null))tp=(hp||0)+(bp||0);
-   const price=toNum(g('priceRub'));
-   const start=toNum(g('startPrice'));
-   const skinsRaw=g('skins');
-   const skins=skinsRaw?skinsRaw.split(/[,;]/).map(x=>x.trim()).filter(Boolean):[];
-   const bRaw=g('bound').toLowerCase();
-   let bound='';
-   if(/привяз/.test(bRaw))bound='bound';
-   else if(/отвяз/.test(bRaw))bound='unbound';
-   const whale=/^(да|yes|кит|whale)$/i.test(g('isWhale').trim());
-   const top=/^(да|yes|top)$/i.test(g('top').trim());
-   const lot=(title.match(/\d+/)||[''])[0];
-   if(!lot&&!types.length&&price===null&&hp===null&&bp===null&&tp===null)continue;
-   ROWS.push({lot:lot,types:types,tp:tp,hp:hp,bp:bp,transport:g('transport'),skins:skins,bound:bound,price:price,start:start,whale:whale,top:top,video:g('videoUrl'),desc:desc});
+  if(isNaN(n)) return '';
+  if(n >= 1e6){
+    let v = n/1e6;
+    let s = v.toFixed(2);
+    s = s.replace(/(\.\d)0$/,'$1').replace(/\.00$/,'');
+    if(s.indexOf('.') === -1) s = s + '.0';
+    if(LANG === 'ru') s = s.replace('.', ',');
+    return s + ' ' + t('mln');
   }
-  loaded=true;st.textContent='';render();
- }catch(e){st.textContent=t('loadErr');}
+  if(n >= 1e3){
+    let v = Math.round(n/1e3);
+    return v + ' ' + t('ths');
+  }
+  return String(Math.round(n));
+}
+function fmtMoney(rub){
+  if(isNaN(rub)) return '';
+  if(CUR === 'usd'){
+    return Math.round(rub/CONFIG.USD_RATE).toLocaleString('en-US') + ' $';
+  }
+  return Math.round(rub).toLocaleString('ru-RU') + ' ₽';
+}
+function toNum(val){
+  const v = parseFloat(String(val).replace(',','.'));
+  return isNaN(v) ? null : v;
 }
 
-function card(r){
- const typesHtml=r.types.map(x=>'<span class="tb">'+TYPE_ICON[x]+' '+esc(TYPE_I18N[x][LANG_I[lang]])+'</span>').join('');
- let spec=[];
- if(r.hp!==null)spec.push('<span>🦸 '+t('heroP')+': <b>'+fmtPower(r.hp)+'</b></span>');
- if(r.bp!==null)spec.push('<span>🦁 '+t('beastP')+': <b>'+fmtPower(r.bp)+'</b></span>');
- if(r.transport)spec.push('<span>🚚 '+t('trsp')+': <b>'+esc(r.transport)+'</b></span>');
- if(r.skins.length)spec.push('<span title="'+esc(r.skins.join(', '))+'">🐉 '+r.skins.length+' '+t('skinsWord')+'</span>');
- if(r.bound)spec.push('<span>'+(r.bound==='bound'?t('bound'):t('unbound'))+'</span>');
- let oldHtml='';
- const pct=discPct(r);
- if(pct>0)oldHtml='<span class="old">'+money(r.start)+'</span><span class="disc">−'+pct+'%</span>';
- const vid=r.video?'<a class="video" href="'+esc(r.video)+'" target="_blank" rel="noopener">'+t('video')+'</a>':'';
- return '<div class="card">'+
- '<div class="r1"><span class="lot">№ '+esc(r.lot||'?')+'</span>'+
- (r.tp!==null?'<span class="tp">⚡ '+fmtPower(r.tp)+'</span>':'')+
- (r.whale?'<span class="crown">👑</span>':'')+(r.top?'<span class="topb">🏆</span>':'')+'</div>'+
- (typesHtml?'<div class="types">'+typesHtml+'</div>':'')+
- (spec.length?'<div class="specs">'+spec.join('')+'</div>':'')+
- (r.desc?'<div class="dsc">'+esc(r.desc)+'</div>':'')+
- '<div class="pr">'+(r.price!==null?'<span class="price">'+money(r.price)+'</span>':'')+oldHtml+'</div>'+
- '<div class="actions">'+vid+'<a class="buy" href="https://t.me/'+SELLER_USERNAME+'" target="_blank" rel="noopener">'+t('buy')+'</a></div>'+
- '</div>';
+function lotTotal(l){
+  if(!isNaN(l.totalPower)) return l.totalPower;
+  if(!isNaN(l.heroPower) && !isNaN(l.beastPower)) return l.heroPower + l.beastPower;
+  if(!isNaN(l.heroPower)) return l.heroPower;
+  if(!isNaN(l.beastPower)) return l.beastPower;
+  return NaN;
+}
+function matchLot(l){
+  if(F.type && l.types.indexOf(F.type) === -1) return false;
+  if(F.whale && !l.whale) return false;
+  if(F.top && !l.top) return false;
+  const p = l.priceRub;
+  if(!isNaN(p)){
+    if(F.priceMin !== null && CUR === 'usd' && p < F.priceMin*CONFIG.USD_RATE) return false;
+    if(F.priceMin !== null && CUR !== 'usd' && p < F.priceMin) return false;
+    if(F.priceMax !== null && CUR === 'usd' && p > F.priceMax*CONFIG.USD_RATE) return false;
+    if(F.priceMax !== null && CUR !== 'usd' && p > F.priceMax) return false;
+  }
+  if(F.heroMin !== null && (isNaN(l.heroPower) || l.heroPower < F.heroMin)) return false;
+  if(F.beastMin !== null && (isNaN(l.beastPower) || l.beastPower < F.beastMin)) return false;
+  return true;
+}
+function sortLots(arr){
+  const by = {
+    power:(a,b)=>(lotTotal(b)||0)-(lotTotal(a)||0),
+    cheap:(a,b)=>(a.priceRub||Infinity)-(b.priceRub||Infinity),
+    exp:(a,b)=>(b.priceRub||0)-(a.priceRub||0),
+    disc:(a,b)=>discPct(b)-discPct(a)
+  }[F.sort] || null;
+  arr.sort((a,b)=>{
+    if(a.whale !== b.whale) return a.whale ? -1 : 1;
+    return by ? by(a,b) : 0;
+  });
+}
+function discPct(l){
+  if(!isNaN(l.startPrice) && !isNaN(l.priceRub) && l.startPrice > l.priceRub){
+    return Math.round((1 - l.priceRub/l.startPrice)*100);
+  }
+  return 0;
 }
 
 function render(){
- if(!loaded)return;
- const q=ROWS.filter(r=>{
-  if(fTypes.size&&!r.types.some(x=>fTypes.has(x)))return false;
-  if(fWhale&&!r.whale)return false;
-  if(fTop&&!r.top)return false;
-  if(r.price!==null){
-   const p=cur==='rub'?r.price:r.price/RATE;
-   if(fFrom!==null&&p<fFrom)return false;
-   if(fTo!==null&&p>fTo)return false;
+  const cat = document.getElementById('catalog');
+  const st = document.getElementById('status');
+  const list = LOTS.filter(matchLot);
+  sortLots(list);
+  if(!list.length){
+    cat.innerHTML = '';
+    st.textContent = LOTS.length ? t('empty') : '';
+    return;
   }
-  if(fHero<12.7&&r.hp!==null&&r.hp>fHero*1e6)return false;
-  if(fBeast<11.5&&r.bp!==null&&r.bp>fBeast*1e6)return false;
-  return true;
- });
- const sorters={
-  power:(a,b)=>((b.tp||0)-(a.tp||0)),
-  cheap:(a,b)=>((a.price===null?1e12:a.price)-(b.price===null?1e12:b.price)),
-  exp:(a,b)=>((b.price||0)-(a.price||0)),
-  disc:(a,b)=>(discPct(b)-discPct(a))};
- q.sort(sorters[sortBy]||sorters.power);
- foundN=q.length;
- $('#found').textContent=t('found')+': '+foundN+' '+t('lots');
- const grid=$('#grid');
- grid.innerHTML=q.length?q.map(card).join(''):'<div id="status" style="grid-column:1/-1">'+t('empty')+'</div>';
+  st.textContent = '';
+  cat.innerHTML = list.map(l=>{
+    const tp = lotTotal(l);
+    const badges1 = [];
+    if(l.whale) badges1.push('<span class="bdg whale">👑 ' + t('whaleB') + '</span>');
+    if(l.top) badges1.push('<span class="bdg top">🏆 ' + t('topB') + '</span>');
+    const typeBadges = l.types.map(k=>'<span class="tbadge">' + TYPE[k].icon + ' ' + t(TYPE[k].key) + '</span>').join('');
+    const specs = [];
+    if(!isNaN(l.heroPower)) specs.push('<span class="spec">🦸 ' + fmtPower(l.heroPower) + '</span>');
+    if(!isNaN(l.beastPower)) specs.push('<span class="spec">🦁 ' + fmtPower(l.beastPower) + '</span>');
+    if(l.transport) specs.push('<span class="spec">🚚 ' + esc(l.transport) + '</span>');
+    if(l.skins.length) specs.push('<span class="spec" title="' + esc(l.skins.join(', ')) + '">🐉 ' + l.skins.length + ' ' + skinsWord(l.skins.length) + '</span>');
+    specs.push('<span class="spec">' + (l.bound ? '🔒 ' + t('boundT') : '🔓 ' + t('unboundT')) + '</span>');
+    const pct = discPct(l);
+    let priceHtml = '';
+    if(!isNaN(l.priceRub)){
+      priceHtml = '<span class="price">' + fmtMoney(l.priceRub) + '</span>';
+      if(pct > 0){
+        priceHtml += '<span class="old">' + fmtMoney(l.startPrice) + '</span><span class="disc">−' + pct + '%</span>';
+      }
+    }
+    const desc = l.desc ? '<div class="desc">' + esc(l.desc) + '</div>' : '';
+    const video = l.video ? '<a class="video-btn" href="' + esc(l.video) + '" target="_blank" rel="noopener">▶ ' + t('watch') + '</a>' : '';
+    const buy = '<a class="buy-btn" href="https://t.me/' + encodeURIComponent(CONFIG.SELLER) + '?text=' + encodeURIComponent(t('buyMsg') + l.lotNo) + '" target="_blank" rel="noopener">' + t('buy') + '</a>';
+    return '<div class="card' + (l.whale ? ' whale' : '') + '">' +
+      '<div class="row1"><span class="lot">№ ' + (isNaN(l.lotNo) ? '—' : l.lotNo) + '</span>' +
+      (!isNaN(tp) ? '<span class="tp">⚡ ' + fmtPower(tp) + '</span>' : '') + badges1.join('') + '</div>' +
+      (typeBadges ? '<div class="types">' + typeBadges + '</div>' : '') +
+      '<div class="specs">' + specs.join('') + '</div>' +
+      (priceHtml ? '<div class="priceRow">' + priceHtml + '</div>' : '') +
+      desc + video + buy + '</div>';
+  }).join('');
+}
+function skinsWord(n){
+  if(LANG === 'ru'){
+    const m10 = n%10, m100 = n%100;
+    if(m10 === 1 && m100 !== 11) return 'облик';
+    if(m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'облика';
+    return 'обликов';
+  }
+  return n === 1 ? 'skin' : 'skins';
 }
 
+function applyLang(){
+  document.querySelectorAll('[data-i]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i')); });
+  document.getElementById('reviewsBtn').href = CONFIG.REVIEWS_URL;
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on', b.getAttribute('data-lang') === LANG));
+  document.getElementById('whaleBtn').textContent = t('onlyWhales');
+  document.getElementById('topBtn').textContent = t('onlyTop');
+  buildChips();
+  render();
+}
 function buildChips(){
- const wrap=$('#chips');wrap.innerHTML='';
- Object.keys(TYPE_I18N).forEach(k=>{
-  const b=document.createElement('button');
-  b.className='chip'+(fTypes.has(k)?' on':'');
-  b.textContent=TYPE_ICON[k]+' '+TYPE_I18N[k][LANG_I[lang]];
-  b.onclick=()=>{if(fTypes.has(k))fTypes.delete(k);else fTypes.add(k);buildChips();render();};
-  wrap.appendChild(b);
- });
+  const wrap = document.getElementById('typeChips');
+  let html = '<button class="chip tchip' + (F.type === '' ? ' on' : '') + '" data-t="">' + t('all') + '</button>';
+  html += TYPE_KEYS.map(k=>'<button class="chip tchip' + (F.type === k ? ' on' : '') + '" data-t="' + k + '">' + TYPE[k].icon + ' ' + t(TYPE[k].key) + '</button>').join('');
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.tchip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      F.type = b.getAttribute('data-t');
+      wrap.querySelectorAll('.tchip').forEach(x=>x.classList.toggle('on', x.getAttribute('data-t') === F.type));
+      render();
+    });
+  });
+}
+function init(){
+  const savedLang = localStorage.getItem('gl_lang');
+  if(savedLang && T[savedLang]) LANG = savedLang;
+  const savedCur = localStorage.getItem('gl_cur');
+  if(savedCur === 'usd' || savedCur === 'rub') CUR = savedCur;
+
+  const embers = document.getElementById('embers');
+  for(let i = 0; i < 26; i++){
+    const s = document.createElement('span');
+    s.className = 'ember';
+    const size = 2 + Math.random()*4;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (Math.random()*100) + '%';
+    const d = (6 + Math.random()*9).toFixed(2);
+    const dl = (-Math.random()*12).toFixed(2);
+    s.style.animation = 'rise ' + d + 's linear ' + dl + 's infinite, flick ' + (0.6 + Math.random()*1.1).toFixed(2) + 's ease-in-out ' + dl + 's infinite alternate';
+    embers.appendChild(s);
+  }
+
+  const toggle = document.getElementById('filterToggle');
+  const panel = document.getElementById('filterPanel');
+  const setPanel = (closed)=>{
+    panel.classList.toggle('hidden', closed);
+    toggle.classList.toggle('closed', closed);
+    localStorage.setItem('gl_filters_closed', closed ? '1' : '0');
+  };
+  setPanel(localStorage.getItem('gl_filters_closed') === '1');
+  toggle.addEventListener('click', ()=>setPanel(!panel.classList.contains('hidden')));
+
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      LANG = b.getAttribute('data-lang');
+      localStorage.setItem('gl_lang', LANG);
+      applyLang();
+    });
+  });
+  document.querySelectorAll('.chip.cur').forEach(b=>{
+    b.classList.toggle('on', b.getAttribute('data-cur') === CUR);
+    b.addEventListener('click', ()=>{
+      CUR = b.getAttribute('data-cur');
+      localStorage.setItem('gl_cur', CUR);
+      document.querySelectorAll('.chip.cur').forEach(x=>x.classList.toggle('on', x.getAttribute('data-cur') === CUR));
+      render();
+    });
+  });
+  document.getElementById('whaleBtn').addEventListener('click', function(){
+    F.whale = !F.whale; this.classList.toggle('on', F.whale); render();
+  });
+  document.getElementById('topBtn').addEventListener('click', function(){
+    F.top = !F.top; this.classList.toggle('on', F.top); render();
+  });
+  const bindNum = (id, key)=>{
+    const el = document.getElementById(id);
+    el.addEventListener('input', ()=>{
+      F[key] = toNum(el.value);
+      render();
+    });
+  };
+  bindNum('priceMin','priceMin');
+  bindNum('priceMax','priceMax');
+  bindNum('heroMin','heroMin');
+  bindNum('beastMin','beastMin');
+  document.getElementById('sortSel').addEventListener('change', function(){
+    F.sort = this.value; render();
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    F.type = ''; F.whale = false; F.top = false;
+    F.priceMin = null; F.priceMax = null; F.heroMin = null; F.beastMin = null;
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    document.getElementById('heroMin').value = '';
+    document.getElementById('beastMin').value = '';
+    document.getElementById('whaleBtn').classList.remove('on');
+    document.getElementById('topBtn').classList.remove('on');
+    document.getElementById('sortSel').value = 'power';
+    F.sort = 'power';
+    buildChips();
+    render();
+  });
+
+  applyLang();
+  const st = document.getElementById('status');
+  st.textContent = '…';
+  fetch(CONFIG.SHEET_URL)
+    .then(r => { if(!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    .then(txt => { LOTS = parseSheet(txt); render(); })
+    .catch(()=>{ st.textContent = t('error'); });
 }
 
-function buildSort(){
- const s=$('#sort');const old=sortBy;
- s.innerHTML='';
- [['power','sortPower'],['cheap','sortCheap'],['exp','sortExp'],['disc','sortDisc']].forEach(p=>{
-  const o=document.createElement('option');o.value=p[0];o.textContent=t(p[1]);s.appendChild(o);
- });
- s.value=old;
+if(typeof document !== 'undefined'){
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 }
-
-function updSliderLabels(){
- $('#heroVal').textContent=String($('#fHero').value).replace('.',',')+' млн';
- $('#beastVal').textContent=String($('#fBeast').value).replace('.',',')+' млн';
-}
-
-function applyI18n(){
- document.documentElement.lang=lang;
- document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i);});
-}
-
-function setCur(c){
- if(c===cur)return;
- cur=c;localStorage.setItem('gl_cur',c);
- const f=(v)=>v===null?'':String(cur==='usd'?Math.round(v/RATE):Math.round(v*RATE));
- $('#fFrom').value=f(fFrom);$('#fTo').value=f(fTo);
- $('#curRub').classList.toggle('on',c==='rub');
- $('#curUsd').classList.toggle('on',c==='usd');
- render();
-}
-
-function setLang(l){
- lang=l;localStorage.setItem('gl_lang',l);
- document.querySelectorAll('.lang-row button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
- applyI18n();buildChips();buildSort();updSliderLabels();render();
-}
-
-document.querySelectorAll('.lang-row button').forEach(b=>{b.onclick=()=>setLang(b.dataset.lang);});
-$('#filterToggle').onclick=()=>{const f=$('#filters');f.classList.toggle('hidden');localStorage.setItem('gl_open',f.classList.contains('hidden')?'0':'1');};
-if(localStorage.getItem('gl_open')==='0')$('#filters').classList.add('hidden');
-$('#fWhaleBtn').onclick=e=>{fWhale=!fWhale;e.currentTarget.classList.toggle('on',fWhale);render();};
-$('#fTopBtn').onclick=e=>{fTop=!fTop;e.currentTarget.classList.toggle('on',fTop);render();};
-$('#fFrom').oninput=e=>{const v=parseFloat(e.target.value);fFrom=isNaN(v)?null:(cur==='usd'?v*RATE:v);render();};
-$('#fTo').oninput=e=>{const v=parseFloat(e.target.value);fTo=isNaN(v)?null:(cur==='usd'?v*RATE:v);render();};
-$('#fHero').oninput=e=>{fHero=Number(e.target.value);updSliderLabels();render();};
-$('#fBeast').oninput=e=>{fBeast=Number(e.target.value);updSliderLabels();render();};
-$('#sort').onchange=e=>{sortBy=e.target.value;render();};
-$('#curRub').onclick=()=>setCur('rub');
-$('#curUsd').onclick=()=>setCur('usd');
-$('#resetBtn').onclick=()=>{
- fTypes.clear();fWhale=false;fTop=false;fFrom=null;fTo=null;fHero=12.7;fBeast=11.5;sortBy='power';
- $('#fFrom').value='';$('#fTo').value='';$('#fHero').value=12.7;$('#fBeast').value=11.5;
- $('#fWhaleBtn').classList.remove('on');$('#fTopBtn').classList.remove('on');
- buildChips();updSliderLabels();render();};
-
-const cv=$('#embers'),cx=cv.getContext('2d');
-let ps=[];
-function rs(){cv.width=innerWidth;cv.height=innerHeight;}
-addEventListener('resize',rs);rs();
-for(let i=0;i<45;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+1,s:Math.random()*1.2+0.4,o:Math.random()*0.5+0.2,d:Math.random()*6.28});
-function tick(){
- cx.clearRect(0,0,cv.width,cv.height);
- for(const p of ps){
-  p.y-=p.s;p.d+=0.03;p.x+=Math.sin(p.d)*0.4;
-  if(p.y<-10){p.y=cv.height+10;p.x=Math.random()*cv.width;}
-  const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
-  g.addColorStop(0,'rgba(255,140,40,'+p.o+')');g.addColorStop(1,'rgba(255,80,0,0)');
-  cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill();
- }
- requestAnimationFrame(tick);
-}
-tick();
-
-setLang(lang);
-load();
 </script>
 </body>
 </html>
