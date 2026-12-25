@@ -3,964 +3,755 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171e19">
+<meta name="theme-color" content="#101510">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<title>GAME LAB · Doomsday: Last Survivors</title>
+<title>GamerLab · Doomsday Exchange</title>
 <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#111713;--panel:#202821;--edge:#4a554a;--ink:#f0f2e8;
-  --muted:#bcc8ba;--gold:#efd093;--green:#bcd3a8;
-  font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+ color-scheme:dark;--bg:#101510;--panel:#1b231d;--line:#465248;--ink:#eff3e9;
+ --muted:#b6c3b7;--lime:#c0e69e;--gold:#f3c980;--blue:#b8ddf4;--copper:#f3c090;
+ font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-padding-block-start:10px}
+html{background:var(--bg);scroll-padding-top:10px}
 body{margin:0;min-height:100vh;color:var(--ink);isolation:isolate}
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    linear-gradient(180deg,#11181291,#101712bc 55%,#101711df),
-    url("https://i.postimg.cc/Rh1vFnnb/photo-2026-12-24-01-58-03.jpg") center 40%/cover no-repeat,
-    var(--bg);
-}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#10171095,#101710ce 65%,#101710f0),
+ url("https://i.postimg.cc/Rh1vFnnb/photo-2026-12-24-01-58-03.jpg") center 40%/cover no-repeat,#101510}
+main{max-width:1080px;margin:auto;padding:16px max(12px,env(safe-area-inset-right)) 86px max(12px,env(safe-area-inset-left))}
 [hidden]{display:none!important}
-main{max-width:1020px;margin:auto;padding:14px max(12px,env(safe-area-inset-right)) max(78px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 button,input,select{font:inherit;color:inherit}
 button,select,summary,a{touch-action:manipulation}
-button,select,.btn,input:not([type=checkbox]):not([type=range]){
-  border:1px solid var(--edge);border-radius:8px;background:#222b24;
+button,select,input:not([type=checkbox]):not([type=range]),.btn{
+ border:1px solid var(--line);border-radius:9px;background:#202a22
 }
-button,select,.btn{min-height:38px;padding:6px 10px}
+button,select,.btn{min-height:40px;padding:6px 10px}
 button,select,summary{cursor:pointer}
-a{color:var(--gold)}
-.btn,button,.inline,.tag,.logo,.brand,.settings,.tabs,.checks label,
-.stat,.power,.moneybox,.rlabel,.filterfoot label,.vipfield{
-  display:inline-flex;align-items:center;gap:5px;
+button,.btn,.pill,.inline,.brand,.settings,.troop,.tag,.price,.power,.search{
+ display:inline-flex;align-items:center;gap:5px
 }
-.btn,button{justify-content:center}
-.btn{text-decoration:none;text-align:center}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
-  outline:2px solid #ffdf99;outline-offset:3px;
+button,.btn{justify-content:center}
+a{color:var(--gold)}.btn{text-decoration:none}
+button:disabled{cursor:default;opacity:.5}
+button[aria-pressed=true]{background:#393827;border-color:#af9b67;color:#ffe6ab}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:active:not(:disabled),a.btn:active,summary:active{filter:brightness(1.22)}
+@media(prefers-reduced-motion:no-preference){button:active:not(:disabled),a.btn:active{transform:translateY(1px)}}
+@media(hover:hover){button:hover:not(:disabled),a.btn:hover{border-color:var(--gold)}}
+.ico{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;vertical-align:-3px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+header,.row,.actions,.chips,footer,.head,.meta,.prices,.bar,.panel-foot,.dialog-head{
+ display:flex;align-items:center;gap:7px;flex-wrap:wrap
 }
-button[aria-pressed=true]{background:#38352a;color:#ffe1a7;border-color:#ac945e}
-button:active,a.btn:active,select:active,summary:active,
-.checks label:active,.filterfoot label:active{filter:brightness(1.3)}
-button:active,a.btn:active{box-shadow:inset 0 2px 6px #0005}
-@media(prefers-reduced-motion:no-preference){
-  button:active,a.btn:active,summary:active{transform:translateY(1px)}
+header,.panel-foot,.dialog-head{justify-content:space-between}
+.brand{gap:9px;direction:ltr;font-weight:900;letter-spacing:.09em}
+.logo{display:grid;place-items:center;width:35px;height:35px;background:var(--lime);color:#182314;border-radius:10px 2px 10px 2px;font-size:22px}
+.settings{margin-inline-start:auto}.settings select{font-size:12px;max-width:128px}
+.hero{margin:18px 0 13px}.eyebrow{color:var(--gold);font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.16em}
+h1{font-size:clamp(25px,5vw,40px);letter-spacing:-.05em;line-height:1.07;margin:4px 0}
+.hero small,.muted{color:var(--muted)}
+nav{margin:10px 0}.toolbar,article,.notice,dialog,.fx{
+ background:linear-gradient(125deg,#283329fa,#19221df7);border:1px solid var(--line);border-radius:13px
 }
-@media(hover:hover){button:hover,a.btn:hover{border-color:var(--gold)}}
-.ico{
-  width:16px;height:16px;flex:0 0 16px;vertical-align:-3px;
-  fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;
-  stroke-linejoin:round;pointer-events:none;
-}
-.sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-header,.checks,.filterfoot,.tags,.actions,.wallet,footer,.prices,.stats{
-  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
-}
-header,.filterfoot{justify-content:space-between}
-.brand{direction:ltr;gap:8px;font-weight:900;letter-spacing:.1em}
-.logo{justify-content:center;width:34px;height:34px;background:var(--gold);color:#232819;
-  border-radius:10px 3px 10px 3px;font-size:21px}
-.settings{margin-inline-start:auto}
-.settings select{font-size:12px;max-width:126px}
-h1{font-size:clamp(24px,5.5vw,36px);letter-spacing:-.045em;line-height:1.08;margin:14px 0 3px}
-.by{color:#d1dccd;font-size:12px;margin:0 0 12px}
-.tabs{margin-bottom:8px;flex-wrap:wrap}
-.tools,article,.message{
-  background:linear-gradient(125deg,#2a332bf7,#19221cf6);
-  border:1px solid var(--edge);border-radius:12px;box-shadow:0 3px 12px #0002;
-}
-.tools{padding:8px;scroll-margin-block-start:10px}
+.toolbar{padding:8px;scroll-margin-top:10px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
-.search,.sortbox{display:flex;align-items:center;gap:6px;color:var(--muted)}
-.search{background:#101812;border:1px solid var(--edge);border-radius:8px;padding-inline:9px}
-.search input:not([type=range]){width:100%;min-width:0;background:none;border:0;padding:7px 0;font-size:16px}
-.search:focus-within{outline:2px solid var(--gold);outline-offset:1px}
-.search input:focus-visible{outline:0}
-.sortbox select{min-width:0;max-width:200px}
-#panel{border-top:1px solid var(--edge);margin-top:8px;padding-top:8px}
-#types{display:flex;flex-wrap:wrap;gap:5px}
-.troop{color:#dde4d5;background:#2a332b;border:1px solid #606c5b}
-#types .troop{font-size:11.5px;font-weight:750;min-height:36px;padding:5px 8px}
-.troop.garrison{color:#cbeaff;background:#223742;border-color:#638da4;border-inline-start:3px solid #93c3dd}
-.troop.siege{color:#ffddaf;background:#3c3023;border-color:#ac8153;border-inline-start:3px solid #e6a965}
-#types .troop[aria-pressed=true]{color:#2c2617;background:#ecd6a1;border-color:#ffe9b6}
-#types .troop[aria-pressed=true]::after{content:"✓";font-weight:900}
-.checks{gap:5px 14px;margin:8px 0}
-.checks label,.filterfoot label{font-size:13px;cursor:pointer}
-input[type=checkbox],input[type=range]{accent-color:var(--gold)}
-.wallet{gap:6px 9px;margin:6px 0 9px}
-.mlabel,.vipfield,.rlabel{font-size:12px;color:var(--muted)}
-.moneybox{padding:0 5px;background:#101812;border:1px solid #56614f;border-radius:7px;gap:2px}
-.moneybox input:not([type=range]){
-  width:clamp(65px,17vw,90px);height:34px;min-width:0;padding:4px 1px;text-align:center;
-  background:none;border:0;font-size:16px;font-variant-numeric:tabular-nums;
-}
-.moneybox:focus-within{border-color:var(--gold)}
-.moneybox .dash{color:#7c8879}
-.vipfield input{width:52px;height:35px;font-size:16px;text-align:center}
-.ranges{display:grid;grid-template-columns:1fr 1fr;gap:4px 15px}
-.ranges label{min-width:0}
-.rlabel{display:flex;justify-content:space-between}
-.rlabel output{color:var(--gold);font-weight:700}
-.ranges input{display:block;width:100%;height:20px;margin:3px 0}
-.filterfoot{margin-top:6px}
-.filterfoot button{min-height:32px;font-size:12px;padding:3px 8px}
-.grip{
-  position:relative;display:grid;place-items:center;width:100%;height:36px;min-height:36px;
-  margin:2px 0 -6px;border:0;background:none;padding:0;
-}
-.grip::before{content:"";width:min(45%,168px);height:1px;background:linear-gradient(90deg,transparent,#757965,transparent)}
-.grip span{position:absolute;width:44px;height:13px;display:grid;place-items:center;background:#2d3429;border:1px solid #62654f;border-radius:8px}
+.search{background:#101812;border:1px solid var(--line);border-radius:8px;padding-inline:8px}
+.search input:not([type=range]){width:100%;min-width:0;border:0;background:none;font-size:16px;padding:8px 0}
+.search:focus-within{outline:2px solid var(--gold)}.search input:focus-visible{outline:none}
+.bar select{max-width:205px;min-width:0}
+#filters{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.chips{gap:5px}.troop{font-size:11px;font-weight:750}
+.chips .troop{min-height:35px}
+.garrison{color:var(--blue);background:#233844;border-color:#63899c;border-inline-start:3px solid #90bfd6}
+.siege{color:var(--copper);background:#3c3024;border-color:#9c7954;border-inline-start:3px solid #d6a267}
+.chips [aria-pressed=true]::after{content:"✓"}
+.checks{margin:8px 0}.checks label,.panel-foot label{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+input[type=range],input[type=checkbox]{accent-color:var(--lime)}
+.wallet{margin:7px 0 9px;font-size:12px;color:var(--muted)}
+.moneybox{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:#101710;border-radius:7px;padding:1px 4px}
+.moneybox input:not([type=range]){width:clamp(64px,16vw,86px);border:0;background:none;text-align:center;font-size:16px;padding:4px 1px}
+#vip{width:53px;padding:4px;font-size:16px;text-align:center}
+.ranges{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+.ranges label{font-size:12px;color:var(--muted)}.ranges label>span{display:flex;align-items:center;gap:5px}
+.ranges output{margin-inline-start:auto;color:var(--gold);font-weight:750}
+.ranges input{width:100%;margin:3px 0;height:19px}
+.panel-foot button{min-height:32px;font-size:12px}
+.grip{width:100%;height:32px;min-height:32px;border:0;background:none;position:relative}
+.grip::before{content:"";width:145px;height:1px;background:linear-gradient(90deg,transparent,#828773,transparent)}
+.grip span{position:absolute;width:44px;height:13px;border-radius:9px;border:1px solid #656b55;background:#30392e;display:grid;place-items:center}
 .grip span::after{content:"";width:6px;height:6px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);transform:translateY(2px) rotate(45deg)}
-.grip:active span,.grip:hover span{border-color:var(--gold);background:#414534}
-#status{min-height:17px;color:#cdd9c9;font-size:12px;margin:7px 2px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,282px),1fr));gap:8px;align-items:start}
-article{min-width:0;padding:9px 10px}
-article.whale{border-color:#ba9851;border-inline-start:4px solid #edbd5a;background:linear-gradient(115deg,#393325fa,#222b24f7 70%)}
-.head{display:flex;align-items:center;gap:7px}
-.thumb-link{
-  position:relative;display:block;flex:none;padding:0;min-height:0;border:0;
-  border-radius:8px;background:transparent;cursor:zoom-in;
-}
-.thumb{display:block;width:96px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #69755e}
-.thumb-mark{
-  position:absolute;bottom:3px;inset-inline-end:3px;display:grid;place-items:center;
-  width:19px;height:19px;border-radius:5px;background:#101611d9;color:#ffe4ae;pointer-events:none;
-}
-.thumb-mark .ico{width:13px;height:13px}
-.identity{min-width:0;flex:1}
-.lot{margin:0;font-size:15px;font-weight:780;line-height:1.2;overflow-wrap:anywhere}
-.head .power{
-  display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:4px;
-  padding:3px 7px;border:1px solid #677052;border-radius:6px;background:#192119;
-  color:#f6f5dc;font-size:clamp(19px,4.8vw,23px);font-weight:850;
-  line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
-}
-.head .power .ico{width:17px;height:17px;flex-basis:17px;color:#ffd37b;fill:currentColor}
-.star{width:40px;min-height:40px;flex:none;padding:0;color:#f0d39b}
-.star .ico{width:20px;height:20px;flex-basis:20px}
-.star[aria-pressed=true]{background:#f3c76d;color:#32260e}
-.star[aria-pressed=true] .ico{fill:currentColor}
-.tags{gap:4px;margin-top:5px}
-.tags:empty{display:none}
-.tag{font-size:10.5px;font-weight:700;line-height:1.3;padding:2px 5px;border:1px solid #525a50;border-radius:5px;gap:3px}
+.fx{padding:0 9px;margin:8px 0;font-size:12px}.fx summary{padding:7px 0;color:var(--muted)}
+.fx .row{padding:2px 0 9px}.fx select,.fx button{min-height:32px;font-size:12px}
+#status{font-size:12px;color:#d0dbcc;margin:7px 2px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,308px),1fr));gap:9px;align-items:start}
+article{min-width:0;padding:10px}
+article.whale{border-color:#b38d4b;border-inline-start:4px solid #ebba59;background:linear-gradient(115deg,#3b3324fa,#222b22fa 72%)}
+.head{flex-wrap:nowrap}.identity{min-width:0;flex:1}
+.lot{font-size:15px;font-weight:780;margin:0;line-height:1.25;overflow-wrap:anywhere}
+.power{margin-top:4px;padding:2px 6px;border:1px solid #687250;border-radius:6px;
+ background:#182018;color:#f8f4d9;font-size:clamp(19px,4.8vw,23px);font-weight:850;line-height:1.15;letter-spacing:-.04em}
+.power .ico{color:#ffd27a;fill:currentColor}
+.cover,.poster{width:96px;height:72px;flex:none;border-radius:8px;overflow:hidden}
+.cover{position:relative;padding:0;border:1px solid #69735e;cursor:zoom-in}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover span{position:absolute;inset-inline-end:3px;bottom:3px;background:#101710df;border-radius:4px;padding:1px;color:var(--gold)}
+.poster{position:relative;display:flex;flex-direction:column;justify-content:center;padding:7px;direction:ltr;
+ background:repeating-linear-gradient(120deg,transparent 0 9px,#ffffff07 10px 11px),linear-gradient(135deg,#354735,#1d2b23);
+ border:1px solid #596b50;color:#dce9c9}
+.poster small{font:700 8px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#c1d5ae}
+.poster strong{font:800 19px/1.2 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis}
+.star{flex:none;width:38px;height:38px;padding:0;color:#edd39c}.star[aria-pressed=true] .ico{fill:currentColor}
+.meta{gap:4px;margin-top:6px}.meta:empty,.stats:empty{display:none}
+.tag{font-size:10.5px;font-weight:700;padding:2px 5px;border:1px solid #535d50;border-radius:5px;gap:3px;line-height:1.3}
 .tag .ico{width:13px;height:13px;flex-basis:13px}
-.king{color:#302306;background:#efc469;border-color:#ffe0a0}
-.good{color:#c8edcb;background:#283e2c}
-.vip{direction:ltr;unicode-bidi:isolate}
-.v1{color:#dce1e5;background:#30363c}.v2{color:#c4f4cf;background:#203c2a}
-.v3{color:#c9eaff;background:#20394b}.v4{color:#ead5ff;background:#382642}
-.v5{color:#ffd7d3;background:#492725}
-.v6{color:#312200;border-color:#fff0ba;background:linear-gradient(110deg,#ffecac,#edb948);font-weight:900}
-.stats{font-size:13px;gap:2px 12px;margin-top:5px}
-.stats:empty{display:none}
-.stat .ico,details .ico{color:#cbbc9b}
-.prices{margin-top:5px;gap:6px}
-.price{color:var(--gold);font-size:21px;font-weight:820;line-height:1.15}
-.prices small,del{color:var(--muted);font-size:12px}
-.off{color:#f0c19d;font-size:12px}
-details{font-size:13px;margin-top:4px}
-summary{width:fit-content;color:#e3cb9a;padding:3px 0}
-details p{margin:4px 0;white-space:pre-line;overflow-wrap:anywhere}
-details p .ico{margin-inline-end:4px}
-.actions{margin-top:6px}
-.actions .btn{flex:1;font-weight:750;font-size:13px;min-height:38px}
-.actions .buy{
-  isolation:isolate;position:relative;overflow:hidden;padding-inline:10px 31px;
-  color:#172718;border-color:#b5cea6;background:linear-gradient(125deg,#cee0b2,#a3c394);
-}
-.slashes{
-  position:absolute;pointer-events:none;inset-inline-end:-2px;top:50%;width:34px;height:33px;
-  transform:translateY(-50%) rotate(-7deg);color:#344b2f;opacity:.68;
-}
-[dir=rtl] .slashes{transform:translateY(-50%) scaleX(-1) rotate(-7deg)}
-.buy:active .slashes{opacity:1}
-.message{grid-column:1/-1;padding:14px}
-.message p{margin:0 0 7px}
-footer{justify-content:center;margin-top:17px}
-footer a{font-size:13px}
-#more{display:flex;margin:12px auto}
-#back{
-  position:fixed;z-index:5;inset-inline-end:max(14px,env(safe-area-inset-right));
-  bottom:max(15px,env(safe-area-inset-bottom));width:46px;height:46px;
-  padding:0;color:#ffdc94;background:#252d23f5;border:1px solid #bca06b;
-  border-radius:12px 4px 12px 4px;box-shadow:0 4px 18px #0007;
-}
-#back .ico{width:25px;height:25px;flex-basis:25px}
-html.photo-open,html.photo-open body{overflow:hidden;overscroll-behavior:none}
-#viewer{
-  position:fixed;inset:0;margin:auto;padding:0;
-  border:1px solid #726d51;border-radius:12px;color:var(--ink);background:#111813;
-  width:min(1040px,94vw);max-width:94vw;
-  height:min(800px,86vh);height:min(800px,86dvh);max-height:none;
-  box-shadow:0 15px 70px #0008;overflow:hidden;
-}
-#viewer:not([open]){display:none}
+.king{background:#f1c76d;color:#302409;border-color:#ffdfa0}
+.good{color:#c5ecc9;background:#293d2c}
+.vip{direction:ltr}.v1{background:#32383a}.v2{color:#c1efd0;background:#253d2b}.v3{color:#c6e8ff;background:#213949}
+.v4{color:#edd6ff;background:#382640}.v5{color:#ffd5ce;background:#492825}
+.v6{color:#302208;background:linear-gradient(110deg,#fff0b2,#eebb52);border-color:#ffdf95;font-weight:900}
+.stats{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;margin-top:5px}
+.stats .ico,article details .ico{color:#c9b994}
+.prices{margin-top:5px;gap:6px}.price{color:var(--gold);font-size:21px;font-weight:830;line-height:1.2}
+.prices small,del{color:var(--muted);font-size:12px}.off{color:#f3c09b;font-size:12px}
+article details{font-size:13px;margin-top:4px}article summary{color:#e6cc98;width:fit-content;padding:3px 0}
+article details p{margin:4px 0;white-space:pre-line;overflow-wrap:anywhere}article details p .ico{margin-inline-end:4px}
+.actions{margin-top:6px;gap:5px}.actions .btn{flex:1;min-height:37px;font-size:13px;font-weight:750}.actions .cmp{width:38px;min-height:37px;padding:0}
+.buy{position:relative;overflow:hidden;padding-inline:8px 28px;color:#172315;background:linear-gradient(125deg,#d0e2b7,#a7c698);border-color:#bad0a4}
+.slash{position:absolute;width:31px;height:30px;inset-inline-end:-1px;top:50%;transform:translateY(-50%);color:#334a2d;opacity:.7;pointer-events:none}
+[dir=rtl] .slash{transform:translateY(-50%) scaleX(-1)}
+.notice{grid-column:1/-1;padding:14px}.notice p{margin:0 0 8px}
+footer{justify-content:center;margin-top:17px}footer a{font-size:13px}#more{display:flex;margin:12px auto}
+#back{position:fixed;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-end:14px;width:46px;height:46px;background:#252d24f5;color:var(--gold);border-color:#b19c69;border-radius:12px 4px}
+dialog{padding:0;color:var(--ink);width:min(94vw,660px);max-width:94vw;max-height:85vh;max-height:85dvh;background:#19221b;overflow:auto}
+dialog::backdrop{background:#070c08dc}
+dialog:not([open]){display:none}
+.dialog-head{position:sticky;top:0;z-index:1;background:#1e281f;padding:7px 9px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.dialog-head h2{font-size:15px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dialog-head button{min-width:36px;min-height:36px;padding:3px 7px}
+.dialog-body{padding:11px}
+html.modal,html.modal body{overflow:hidden}
+#viewer{width:min(96vw,1040px);height:min(84vh,800px);height:min(84dvh,800px)}
 #viewer[open]{display:flex;flex-direction:column}
-#viewer::backdrop{background:#070c08e8}
-.viewer-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--edge)}
-#viewerTitle{flex:1;min-width:0;margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.viewer-bar button{width:42px;height:42px;padding:0;flex:none;font-size:22px}
-.viewer-bar button:disabled{opacity:.4;cursor:default}
-#photoReview{min-height:42px;font-size:13px;font-weight:750;color:var(--gold);border-color:#776c4b}
-#photoPane{flex:1;min-height:0;min-width:0;overflow:auto;direction:ltr;background:#090e0b;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#photoPane:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
-#photoStage{display:grid;place-items:center;min-width:100%;min-height:100%;width:max-content;height:max-content}
-#photoFull{display:block;max-width:none;max-height:none;object-fit:contain}
-#photoError{text-align:center;margin:8px;color:var(--muted);font-size:13px}
-@media(max-width:540px){
-  .bar{grid-template-columns:minmax(0,1fr) auto}
-  .search{grid-column:1/-1}
-  .sortbox select{width:100%;max-width:none}
-  .ranges{grid-template-columns:1fr}
-}
-@media(max-width:450px){
-  .viewer-bar{flex-wrap:wrap}
-  #viewerTitle{flex-basis:100%}
-  #zoomOut{margin-inline-start:auto}
-}
-@media(max-width:380px){
-  .thumb{width:80px;height:60px}
-  .head .power{font-size:19px;padding:3px 5px}
-}
-@media(max-width:350px){main{padding-inline:8px}.settings select{padding-inline:4px}}
+#review{font-size:12px;min-height:36px;padding:4px 7px}
+#pane{flex:1;min-height:0;overflow:auto;direction:ltr;background:#0a100b;overscroll-behavior:contain}
+#stage{min-width:100%;min-height:100%;width:max-content;height:max-content;display:grid;place-items:center}
+#stage img{display:block;max-width:none;max-height:none}
+#photoError{padding:6px 9px;margin:0;font-size:12px}
+.compare-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:start;border-bottom:1px solid var(--line);padding:8px 5px;overflow-wrap:anywhere}
+th{color:var(--gold)}td:first-child{color:var(--muted)}
+#chatLog{display:flex;flex-direction:column;gap:7px;max-height:35vh;overflow:auto;margin:8px 0;overscroll-behavior:contain}
+.bubble{margin:0;background:#263427;padding:8px 10px;border-radius:10px;align-self:flex-start;max-width:94%;white-space:pre-line;overflow-wrap:anywhere;font-size:14px}
+.bubble.user{background:#393528;align-self:flex-end}
+#faq button{font-size:12px;min-height:32px}
+#chatForm{display:flex;gap:5px;margin:10px 0}#chatInput{flex:1;min-width:0;padding:7px;font-size:16px}
+@media(max-width:540px){.bar{grid-template-columns:minmax(0,1fr) auto}.search{grid-column:1/-1}.bar select{max-width:none}.ranges{grid-template-columns:1fr}}
+@media(max-width:385px){.cover,.poster{width:77px;height:60px}.settings select{padding-inline:4px}nav button{padding-inline:6px;font-size:12px}.head{gap:5px}}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div class="brand"><span class="logo" aria-hidden="true">G</span> GAME LAB</div>
-    <div class="settings">
-      <select id="language" dir="ltr" aria-label="Language / Язык">
-        <option value="ru">Русский</option><option value="en">English</option>
-        <option value="it">Italiano</option><option value="zh-Hans">简体中文</option>
-        <option value="ar">العربية</option><option value="ko">한국어</option>
-        <option value="es">Español</option>
-      </select>
-      <select id="currency" dir="ltr" aria-label="Currency">
-        <option value="rub">₽ RUB</option><option value="usd">$ USD</option>
-      </select>
-    </div>
-  </header>
-  <h1 dir="ltr">Doomsday: Last Survivors</h1>
-  <p class="by" dir="ltr">GAME LAB · MrFreeman</p>
-  <nav class="tabs"><button id="all" type="button"></button><button id="favs" type="button"></button></nav>
-
-  <section id="tools" class="tools">
-    <div class="bar">
-      <label class="search"><span data-icon="search"></span><input type="search" id="q" autocomplete="off" maxlength="120"></label>
-      <label class="sortbox"><span data-icon="sort"></span><select id="sort"></select></label>
-      <button id="toggle" type="button" aria-controls="panel"></button>
-    </div>
-    <div id="panel" hidden>
-      <div id="types"></div>
-      <div class="checks">
-        <label><input id="whale" type="checkbox"><span data-icon="whale"></span><span data-t="whales"></span></label>
-        <label><input id="top" type="checkbox"><span data-icon="star"></span><span data-t="tops"></span></label>
-      </div>
-      <div class="wallet">
-        <span class="mlabel inline"><span data-icon="price"></span><span id="priceLabel"></span></span>
-        <div class="moneybox" role="group" aria-labelledby="priceLabel">
-          <input id="min" inputmode="decimal" autocomplete="off"><span class="dash" aria-hidden="true">–</span>
-          <input id="max" inputmode="decimal" autocomplete="off">
-        </div>
-        <label class="vipfield"><span data-icon="rank"></span><span data-t="vipMin"></span>
-          <input id="vip" type="number" min="1" max="18" step="1" inputmode="numeric">
-        </label>
-      </div>
-      <div class="ranges">
-        <label><span class="rlabel"><span class="inline"><span data-icon="hero"></span><span data-t="heroMin"></span></span>
-          <output id="heroOut" for="hero"></output></span>
-          <input type="range" id="hero" min="0" max="12700000" step="100000" value="0">
-        </label>
-        <label><span class="rlabel"><span class="inline"><span data-icon="beast"></span><span data-t="beastMin"></span></span>
-          <output id="beastOut" for="beast"></output></span>
-          <input type="range" id="beast" min="0" max="11600000" step="100000" value="0">
-        </label>
-      </div>
-      <div class="filterfoot">
-        <button id="reset" type="button"><span data-icon="reset"></span><span data-t="reset"></span></button>
-        <label><input type="checkbox" id="haptics"><span data-icon="vibrate"></span><span data-t="haptics"></span></label>
-      </div>
-      <button id="collapse" class="grip" type="button" aria-controls="panel"><span aria-hidden="true"></span></button>
-    </div>
-  </section>
-
-  <p id="status" role="status" aria-live="polite"></p>
-  <section id="grid"></section>
-  <button id="more" type="button" hidden><span data-icon="plus"></span><span data-t="more"></span></button>
-  <noscript>Для работы магазина включи JavaScript.</noscript>
-  <footer>
-    <a class="btn" href="https://t.me/Play_Pay_Games" target="_blank" rel="noopener noreferrer"><span data-icon="price"></span><span data-t="donate"></span></a>
-    <a class="btn" href="https://t.me/RuDoomsdayChat" target="_blank" rel="noopener noreferrer"><span data-icon="chat"></span><span data-t="reviews"></span></a>
-    <a class="btn" id="channel" target="_blank" rel="noopener noreferrer" hidden><span data-icon="send"></span><span data-t="channel"></span></a>
-  </footer>
-</main>
-<button id="back" type="button" aria-controls="panel" hidden><span data-icon="back"></span></button>
-
-<dialog id="viewer" aria-labelledby="viewerTitle">
-  <div class="viewer-bar">
-    <h2 id="viewerTitle"></h2>
-    <a id="photoReview" class="btn" target="_blank" rel="noopener noreferrer" hidden>
-      <span data-icon="play"></span><span data-t="watch"></span>
-    </a>
-    <button id="zoomOut" type="button">−</button>
-    <button id="zoomIn" type="button">+</button>
-    <button id="photoClose" type="button" autofocus>×</button>
+<header>
+ <div class="brand"><span class="logo">G</span> GAME LAB</div>
+ <div class="settings">
+  <select id="lang" dir="ltr" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="it">Italiano</option><option value="zh-Hans">简体中文</option><option value="ar">العربية</option><option value="ko">한국어</option><option value="es">Español</option></select>
+  <select id="cur" dir="ltr" aria-label="Currency"><option value="RUB">₽ RUB</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option></select>
+ </div>
+</header>
+<div class="hero"><div class="eyebrow" dir="ltr">MRFREEMAN / ACCOUNT EXCHANGE</div><h1 dir="ltr">Doomsday: Last Survivors</h1><small id="heroText"></small></div>
+<nav class="row"><button id="all"></button><button id="fav"></button><button id="compare"></button><button id="support"></button></nav>
+<section class="toolbar" id="tools">
+ <div class="bar"><label class="search"><i data-ic="search"></i><input id="q" type="search" maxlength="120" autocomplete="off"></label><select id="sort"></select><button id="toggle" aria-controls="filters"></button></div>
+ <div id="filters" hidden>
+  <div id="types" class="chips"></div>
+  <div class="row checks"><label><input id="whale" type="checkbox"><i data-ic="whale"></i><span data-t="whales"></span></label><label><input id="top" type="checkbox"><i data-ic="star"></i><span data-t="top"></span></label></div>
+  <div class="row wallet"><span id="priceLabel"></span><div class="moneybox"><input id="min" inputmode="decimal"><span>–</span><input id="max" inputmode="decimal"></div><label class="inline"><i data-ic="rank"></i><span data-t="vipMin"></span><input id="vip" type="number" min="1" max="18" step="1"></label></div>
+  <div class="ranges">
+   <label><span><i data-ic="hero"></i><span data-t="heroMin"></span><output id="heroOut" for="hero"></output></span><input id="hero" type="range" min="0" max="12700000" step="100000" value="0"></label>
+   <label><span><i data-ic="beast"></i><span data-t="beastMin"></span><output id="beastOut" for="beast"></output></span><input id="beast" type="range" min="0" max="11600000" step="100000" value="0"></label>
   </div>
-  <div id="photoPane" tabindex="0"><div id="photoStage"></div></div>
-  <p id="photoError" role="status" hidden></p>
+  <div class="panel-foot"><button id="reset" data-t="reset"></button><label><input id="haptics" type="checkbox"><span data-t="vibration"></span></label></div>
+  <button id="collapse" class="grip" aria-controls="filters"><span aria-hidden="true"></span></button>
+ </div>
+</section>
+<details class="fx"><summary id="fxSummary"></summary><div class="row"><select id="fxMode"></select><button id="fxRefresh"></button><a href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noopener noreferrer" data-t="source"></a></div></details>
+<p id="status" role="status" aria-live="polite"></p><section id="grid"></section><button id="more" hidden data-t="more"></button>
+<noscript>Для просмотра каталога включи JavaScript.</noscript>
+<footer>
+ <a class="btn" href="https://t.me/Play_Pay_Games" target="_blank" rel="noopener noreferrer"><i data-ic="price"></i><span data-t="donate"></span></a>
+ <a class="btn" href="https://t.me/RuDoomsdayChat" target="_blank" rel="noopener noreferrer"><i data-ic="chat"></i><span data-t="reviews"></span></a>
+ <a class="btn" href="https://t.me/DoomsdayRu" target="_blank" rel="noopener noreferrer"><i data-ic="send"></i><span data-t="channel"></span></a>
+</footer>
+</main>
+<button id="back" hidden><i data-ic="back"></i></button>
+<dialog id="viewer" aria-labelledby="photoTitle">
+ <div class="dialog-head"><h2 id="photoTitle"></h2><a class="btn" id="review" target="_blank" rel="noopener noreferrer" hidden data-t="watch"></a><button id="minus">−</button><button id="plus">+</button><button data-close="viewer">×</button></div>
+ <div id="pane" tabindex="0"><div id="stage"></div></div><p id="photoError" hidden data-t="photoFail"></p>
+</dialog>
+<dialog id="cmpDialog" aria-labelledby="cmpTitle"><div class="dialog-head"><h2 id="cmpTitle" data-t="compare"></h2><button data-close="cmpDialog">×</button></div><div class="dialog-body compare-wrap" id="cmpBody"></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle" data-t="support"></h2><button data-close="helpDialog">×</button></div>
+ <div class="dialog-body"><small class="muted" data-t="helpIntro"></small><div id="chatLog" role="log" aria-live="polite"></div><div class="chips" id="faq"></div>
+ <form id="chatForm"><input id="chatInput" maxlength="240" autocomplete="off"><button type="submit"><i data-ic="send"></i></button></form>
+ <a id="contact" class="btn" target="_blank" rel="noopener noreferrer" data-t="contact"></a></div>
 </dialog>
 
 <script>
 'use strict';
-
-/* НАСТРОЙКИ */
-const SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSSG7Q5eSX78C4Zr7EGhLeLDWqp_3R3u69zwjEKU35NgqNz-RiOeuFxGb--dSdbiIAayXtaUuUEHszp/pub?output=tsv';
-const BUY_LINK='MrFreeman_DLS';
-const RATE=84;
-const EUR_RATE=null;
-const CHANNEL_URL='';
-const PAGE_SIZE=36;
-const DEFAULT_SORT='disc';
-
+/* ================= НАСТРОЙКИ МАГАЗИНА ================= */
+const SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vSSG7Q5eSX78C4Zr7EGhLeLDWqp_3R3u69zwjEKU35NgqNz-RiOeuFxGb--dSdbiIAayXtaUuUEHszp/pub?output=tsv';
+const SELLER='MrFreeman_DLS';
+const SHOP_USD=84;
+const SHOP_EUR=null; // При необходимости укажи свой курс за 1 евро
+const FX_URL='https://www.cbr-xml-daily.ru/daily_json.js';
+const RELAY='https://api.allorigins.win/get';
+const PAGE=36;
+/* ======================================================== */
 const $=id=>document.getElementById(id);
-const NS='http://www.w3.org/2000/svg';
-const langs=['ru','en','it','zh-Hans','ar','ko','es'];
+const LANG=['ru','en','it','zh-Hans','ar','ko','es'];
 function read(k){try{return localStorage.getItem('dl_'+k)}catch{return null}}
 function save(k,v){try{localStorage.setItem('dl_'+k,v)}catch{}}
-function readFavs(){
-  try{const a=JSON.parse(read('favorites_v1')||'[]');return new Set(Array.isArray(a)?a.map(String):[])}
-  catch{return new Set()}
-}
-let lang=langs.includes(read('lang'))?read('lang'):'ru';
-let favorites=readFavs();
-const rates={rub:1,usd:RATE};
-if(Number.isFinite(EUR_RATE)&&EUR_RATE>0){rates.eur=EUR_RATE;$('currency').add(new Option('€ EUR','eur'))}
-let cur=Object.prototype.hasOwnProperty.call(rates,read('cur'))?read('cur'):'rub';
-let lots=[],phase='loading',onlyFav=false,limit=PAGE_SIZE,minRub=null,maxRub=null;
-let sortMode=DEFAULT_SORT;
-const selected=new Set(),expanded=new Set();
-
-const T={
+function savedJSON(k,def){try{return JSON.parse(read(k))??def}catch{return def}}
+let lang=LANG.includes(read('lang'))?read('lang'):'ru';
+let cur=['RUB','USD','EUR'].includes((read('cur')||'').toUpperCase())?read('cur').toUpperCase():'RUB';
+let fxMode=read('fx_mode')==='cb'?'cb':'shop';
+let favorites=readFavorites(),onlyFav=false,sort='discount',limit=PAGE,phase='loading',lots=[],comparison=[];
+let minRub=null,maxRub=null;
+const typesOn=new Set(),expanded=new Set();
+function readFavorites(){const a=savedJSON('favorites_v1',[]);return new Set(Array.isArray(a)?a.map(String):[])}
+const TXT={
+ slogan:'Аккаунты на продажу · MrFreeman|Accounts for sale · MrFreeman|Account in vendita · MrFreeman|账号交易 · MrFreeman|حسابات للبيع · MrFreeman|판매 계정 · MrFreeman|Cuentas en venta · MrFreeman',
  all:'Все лоты|All lots|Tutti i lotti|全部账号|كل الحسابات|전체 계정|Todas las cuentas',
  fav:'Избранное|Favorites|Preferiti|收藏|المفضلة|즐겨찾기|Favoritos',
- add:'Добавить в избранное|Add to favorites|Aggiungi ai preferiti|加入收藏|أضف إلى المفضلة|즐겨찾기에 추가|Añadir a favoritos',
- remove:'Убрать из избранного|Remove from favorites|Rimuovi dai preferiti|取消收藏|إزالة من المفضلة|즐겨찾기 해제|Quitar de favoritos',
- search:'Номер лота или слово|Lot number or keyword|Numero lotto o parola|编号或关键词|رقم الحساب أو كلمة بحث|계정 번호 또는 키워드|Número o palabra clave',
+ compare:'Сравнить|Compare|Confronta|对比|مقارنة|비교|Comparar',
+ support:'Помощь|Help|Aiuto|帮助|مساعدة|도움말|Ayuda',
+ contact:'Написать MrFreeman|Contact MrFreeman|Contatta MrFreeman|联系 MrFreeman|مراسلة MrFreeman|MrFreeman에게 문의|Contactar con MrFreeman',
+ search:'Номер лота или слово|Lot number or keyword|Numero o parola|编号或关键词|رقم الحساب أو كلمة|번호 또는 키워드|Número o palabra clave',
  filters:'Фильтры|Filters|Filtri|筛选|الفلاتر|필터|Filtros',
- back:'Вернуться к фильтрам|Back to filters|Torna ai filtri|返回筛选|العودة إلى الفلاتر|필터로 돌아가기|Volver a los filtros',
+ back:'К фильтрам|Back to filters|Torna ai filtri|返回筛选|العودة للفلاتر|필터로|Volver a filtros',
  collapse:'Свернуть фильтры|Collapse filters|Chiudi filtri|收起筛选|طي الفلاتر|필터 접기|Ocultar filtros',
- sort:'Сортировка|Sort order|Ordina|排序|ترتيب|정렬|Ordenar',
- powerSort:'По общей мощи|Highest account power|Potenza totale|账号总战力最高|أعلى قوة إجمالية للحساب|계정 총 전투력순|Mayor poder total',
+ discount:'Сначала скидки|Biggest discount|Sconto maggiore|折扣最大|أكبر خصم|할인율 높은 순|Mayor descuento',
+ powerSort:'По общей мощи|Highest account power|Potenza totale|总战力最高|أعلى قوة للحساب|총 전투력순|Mayor poder total',
  cheap:'Сначала дешевле|Lowest price|Prezzo crescente|价格从低到高|الأقل سعراً|낮은 가격순|Menor precio',
- expensive:'Сначала дороже|Highest price|Prezzo decrescente|价格从高到低|الأعلى سعراً|높은 가격순|Mayor precio',
- discountSort:'Сначала скидки|Biggest discount|Sconto maggiore|折扣最大|أكبر خصم|할인율 높은 순|Mayor descuento',
- whales:'Только киты|Whales only|Solo whale|仅巨鲸账号|حسابات الحيتان فقط|고래 계정만|Solo ballenas',
- tops:'Топ цена/качество|Top value|Qualità/prezzo|高性价比|أفضل قيمة|가성비 추천|Mejor calidad-precio',
- price:'Цена|Price|Prezzo|价格|السعر|가격|Precio',
- from:'От|Min|Da|最低|من|최소|Desde',to:'До|Max|A|最高|إلى|최대|Hasta',
+ exp:'Сначала дороже|Highest price|Prezzo decrescente|价格从高到低|الأعلى سعراً|높은 가격순|Mayor precio',
+ whales:'Только киты|Whales only|Solo whale|仅巨鲸|الحيتان فقط|고래 계정만|Solo ballenas',
+ top:'Топ цена/качество|Top value|Qualità/prezzo|高性价比|أفضل قيمة|가성비 추천|Mejor calidad-precio',
+ price:'Цена|Price|Prezzo|价格|السعر|가격|Precio',from:'От|Min|Da|最低|من|최소|Desde',to:'До|Max|A|最高|إلى|최대|Hasta',
  vipMin:'VIP от|Min VIP|VIP min.|最低 VIP|أدنى VIP|최소 VIP|VIP mín.',
- heroMin:'Мощь героя от|Min hero power|Potenza minima eroe|最低英雄战力|أدنى قوة للبطل|최소 영웅 전투력|Poder mín. del héroe',
- beastMin:'Мощь зверя от|Min beast power|Potenza minima bestia|最低野兽战力|أدنى قوة للوحش|최소 야수 전투력|Poder mín. de la bestia',
- any:'Любая|Any|Qualsiasi|不限|الكل|제한 없음|Cualquiera',
- reset:'Сбросить|Reset|Azzera|重置|إعادة ضبط|초기화|Restablecer',
- haptics:'Виброотклик|Haptics|Vibrazione|触感反馈|الاهتزاز|진동 피드백|Vibración',
- donate:'Донат|Top up|Ricarica|充值|شحن|충전|Recargas',
- reviews:'Отзывы|Reviews|Recensioni|评价|التقييمات|후기|Reseñas',
- channel:'Канал|Channel|Canale|频道|القناة|채널|Canal',
- currency:'Валюта|Currency|Valuta|货币|العملة|통화|Moneda',
- lot:'Лот|Lot|Lotto|账号|حساب|계정|Cuenta',
- whale:'КИТ|WHALE|WHALE|巨鲸|حوت|고래|BALLENA',
- top:'Топ|Top|Top|精选|مميز|추천|Destacado',
- hero:'Герой|Hero|Eroe|英雄|البطل|영웅|Héroe',
- beast:'Зверь|Beast|Bestia|野兽|الوحش|야수|Bestia',
- total:'Мощь аккаунта|Account power|Potenza account|账号战力|قوة الحساب|계정 전투력|Poder de la cuenta',
+ heroMin:'Мощь героя от|Min hero power|Potenza min. eroe|最低英雄战力|أدنى قوة للبطل|최소 영웅 전투력|Poder mín. del héroe',
+ beastMin:'Мощь зверя от|Min beast power|Potenza min. bestia|最低野兽战力|أدنى قوة للوحش|최소 야수 전투력|Poder mín. de la bestia',
+ any:'Любая|Any|Qualsiasi|不限|الكل|제한 없음|Cualquiera',reset:'Сбросить|Reset|Azzera|重置|إعادة ضبط|초기화|Restablecer',
+ vibration:'Виброотклик|Haptics|Vibrazione|触感反馈|الاهتزاز|진동|Vibración',
+ donate:'Донат|Top up|Ricarica|充值|شحن|충전|Recargas',reviews:'Отзывы|Reviews|Recensioni|评价|التقييمات|후기|Reseñas',
+ channel:'Канал|Channel|Canale|频道|القناة|채널|Canal',lot:'Лот|Lot|Lotto|账号|حساب|계정|Cuenta',
+ whale:'КИТ|WHALE|WHALE|巨鲸|حوت|고래|BALLENA',best:'Топ|Top|Top|精选|مميز|추천|Destacado',
+ hero:'Герой|Hero|Eroe|英雄|البطل|영웅|Héroe',beast:'Зверь|Beast|Bestia|野兽|الوحش|야수|Bestia',
+ total:'Общая мощь|Account power|Potenza totale|总战力|قوة الحساب|총 전투력|Poder total',
  transport:'Цех / транспорт|Workshop / transport|Officina / trasporto|车间 / 载具|الورشة / النقل|작업장 / 탈것|Taller / transporte',
- skins:'Облики|Skins|Skin|外观|المظاهر|스킨|Aspectos',
- binding:'Привязка|Binding|Collegamento|绑定|الربط|연동|Vinculación',
- linked:'Привязан|Linked|Collegato|已绑定|مرتبط|연동됨|Vinculada',
- free:'Отвязан|Unlinked|Scollegato|未绑定|غير مرتبط|미연동|Sin vincular',
- heroes:'S-герои|S heroes|Eroi S|S级英雄|أبطال الفئة S|S급 영웅|Héroes S',
- arena:'Арена|Arena|Arena|竞技场|الساحة|아레나|Arena',
- extra:'Особое|Extras|Extra|特色|ميزات إضافية|특이 사항|Extras',
- name:'Название|Title|Nome|名称|الاسم|이름|Nombre',
- ask:'Цена по запросу|Price on request|Prezzo su richiesta|询价|السعر عند الطلب|가격 문의|Consultar precio',
- details:'Подробнее|Details|Dettagli|详情|التفاصيل|상세 정보|Detalles',
- watch:'Обзор|View post|Vedi annuncio|查看介绍|عرض الإعلان|게시물 보기|Ver anuncio',
- buy:'Купить|Buy|Acquista|购买|شراء|구매|Comprar',
- cover:'Обложка|Cover|Copertina|封面|الغلاف|표지|Portada',
- openPhoto:'Открыть фото|Open photo|Apri foto|查看图片|عرض الصورة|사진 보기|Abrir foto',
- closePhoto:'Закрыть фото|Close photo|Chiudi foto|关闭图片|إغلاق الصورة|사진 닫기|Cerrar foto',
- zoomIn:'Увеличить|Zoom in|Ingrandisci|放大|تكبير|확대|Ampliar',
- zoomOut:'Уменьшить|Zoom out|Riduci|缩小|تصغير|축소|Reducir',
- photoFail:'Не удалось загрузить фото.|Could not load the photo.|Impossibile caricare la foto.|无法加载图片。|تعذّر تحميل الصورة.|사진을 불러올 수 없습니다.|No se pudo cargar la foto.',
- msg:'Здравствуйте! Интересует|Hello! I am interested in|Ciao! Mi interessa|您好！我想了解|مرحباً! أنا مهتم بهذا الحساب:|안녕하세요! 이 계정에 관심이 있습니다:|¡Hola! Me interesa',
- more:'Показать ещё|Show more|Mostra altri|加载更多|عرض المزيد|더 보기|Ver más',
- found:'Найдено|Found|Trovati|找到|النتائج|검색 결과|Resultados',
- loading:'Загружаем каталог…|Loading catalog…|Caricamento…|正在加载…|جارٍ التحميل…|불러오는 중…|Cargando catálogo…',
- fail:'Не удалось загрузить таблицу.|Could not load the sheet.|Impossibile caricare il foglio.|无法加载表格。|تعذّر تحميل الجدول.|표를 불러올 수 없습니다.|No se pudo cargar la hoja.',
- schema:'Не распознаны заголовки таблицы.|Sheet headers not recognized.|Intestazioni non riconosciute.|无法识别表头。|تعذّر التعرّف على عناوين الأعمدة.|열 제목을 인식할 수 없습니다.|No se reconocen las cabeceras.',
+ skins:'Облики|Skins|Skin|外观|المظاهر|스킨|Aspectos',bound:'Привязка|Binding|Collegamento|绑定|الربط|연동|Vinculación',
+ linked:'Привязан|Linked|Collegato|已绑定|مرتبط|연동됨|Vinculada',free:'Отвязан|Unlinked|Scollegato|未绑定|غير مرتبط|미연동|Sin vincular',
+ heroes:'S-герои|S heroes|Eroi S|S级英雄|أبطال S|S급 영웅|Héroes S',arena:'Арена|Arena|Arena|竞技场|الساحة|아레나|Arena',
+ extra:'Особое|Extras|Extra|特色|إضافات|특이 사항|Extras',ask:'Цена по запросу|Price on request|Prezzo su richiesta|询价|السعر عند الطلب|가격 문의|Consultar precio',
+ details:'Подробнее|Details|Dettagli|详情|التفاصيل|상세 정보|Detalles',watch:'Обзор|View post|Vedi annuncio|查看介绍|عرض الإعلان|게시물 보기|Ver anuncio',
+ buy:'Купить|Buy|Acquista|购买|شراء|구매|Comprar',more:'Показать ещё|Show more|Mostra altri|加载更多|عرض المزيد|더 보기|Ver más',
+ found:'Найдено|Found|Trovati|结果|النتائج|검색 결과|Resultados',loading:'Загрузка…|Loading…|Caricamento…|加载中…|جارٍ التحميل…|불러오는 중…|Cargando…',
+ fail:'Не удалось загрузить таблицу.|Could not load the sheet.|Foglio non disponibile.|无法加载表格。|تعذّر تحميل الجدول.|표를 불러올 수 없습니다.|No se pudo cargar la hoja.',
  retry:'Повторить|Retry|Riprova|重试|إعادة المحاولة|다시 시도|Reintentar',
- empty:'Лотов пока нет.|No lots yet.|Nessun lotto disponibile.|暂无账号。|لا توجد حسابات حالياً.|등록된 계정이 없습니다.|No hay cuentas disponibles.',
- noMatch:'Нет совпадений. Измени фильтры.|No matches. Try other filters.|Nessun risultato. Modifica i filtri.|没有匹配结果，请调整筛选条件。|لا توجد نتائج. غيّر الفلاتر.|검색 결과가 없습니다. 필터를 변경하세요.|Sin resultados. Cambia los filtros.',
- noFav:'Нажми звезду на карточке, чтобы сохранить лот.|Tap a star to save a lot.|Tocca una stella per salvare un lotto.|点击星标收藏账号。|اضغط النجمة لحفظ الحساب.|별표를 눌러 계정을 저장하세요.|Pulsa la estrella para guardar una cuenta.',
- invalid:'Проверь границы цены и VIP (1–18).|Check price limits and VIP (1–18).|Controlla prezzi e VIP (1–18).|请检查价格范围和VIP等级（1–18）。|تحقق من السعر ومستوى VIP ‏(1–18).|가격 범위와 VIP(1–18)를 확인하세요.|Revisa los límites de precio y VIP (1–18).',
- needId:'Для этой строки нужен уникальный номер лота.|This row needs a unique lot number.|Serve un numero lotto univoco.|此行需要唯一的账号编号。|يتطلب هذا الصف رقم حساب فريداً.|고유 계정 번호가 필요합니다.|Esta fila necesita un número único.',
+ empty:'Нет подходящих лотов.|No matching accounts.|Nessun risultato.|没有匹配账号。|لا توجد نتائج.|검색 결과가 없습니다.|Sin resultados.',
+ invalid:'Проверь цену и VIP (1–18).|Check price and VIP (1–18).|Controlla prezzo e VIP (1–18).|请检查价格和 VIP（1–18）。|تحقق من السعر وVIP ‏(1–18).|가격과 VIP(1–18)를 확인하세요.|Revisa el precio y VIP (1–18).',
+ idNeeded:'Нужен уникальный номер лота.|A unique lot ID is needed.|Serve un numero univoco.|需要唯一编号。|يلزم رقم فريد.|고유 번호가 필요합니다.|Se necesita un número único.',
+ msg:'Здравствуйте! Интересует|Hello! I am interested in|Ciao! Mi interessa|您好！我想了解|مرحباً! يهمني|안녕하세요! 관심 있는 계정:|¡Hola! Me interesa',
+ close:'Закрыть|Close|Chiudi|关闭|إغلاق|닫기|Cerrar',photo:'Фото|Photo|Foto|图片|صورة|사진|Foto',
+ photoFail:'Фото не загрузилось.|Photo unavailable.|Foto non disponibile.|图片不可用。|الصورة غير متاحة.|사진을 불러올 수 없습니다.|Foto no disponible.',
+ zoomIn:'Увеличить|Zoom in|Ingrandisci|放大|تكبير|확대|Ampliar',zoomOut:'Уменьшить|Zoom out|Riduci|缩小|تصغير|축소|Reducir',
+ shop:'Курс магазина|Shop rate|Cambio del negozio|商店汇率|سعر المتجر|상점 환율|Cambio de tienda',
+ cb:'Справочный курс ЦБ РФ|Bank of Russia reference rate|Cambio di riferimento della Banca di Russia|俄罗斯央行参考汇率|سعر البنك المركزي الروسي المرجعي|러시아 중앙은행 참고 환율|Cambio de referencia del Banco de Rusia',
+ refresh:'Обновить курс|Refresh rates|Aggiorna cambi|刷新汇率|تحديث السعر|환율 새로고침|Actualizar cambio',
+ source:'Источник курса|Rate source|Fonte|汇率来源|المصدر|출처|Fuente',
+ fxFail:'Курс не обновился|Rate update unavailable|Cambio non aggiornato|汇率未更新|تعذّر تحديث السعر|환율 갱신 실패|No se actualizó el cambio',
+ cache:'Сохранённые данные|Saved rates|Dati salvati|已保存数据|بيانات محفوظة|저장된 환율|Datos guardados',
+ indicative:'Пересчёт справочный. Цена продавца в ₽.|Conversion is indicative. Seller price is in RUB.|Cambio indicativo. Prezzo del venditore in RUB.|换算仅供参考，卖方以卢布报价。|التحويل تقريبي والسعر بالروبل.|환산은 참고용이며 판매가는 루블입니다.|Conversión orientativa. Precio del vendedor en RUB.',
+ cmpHint:'Выбери до двух лотов кнопкой сравнения на карточке.|Select up to two lots using the compare button.|Seleziona fino a due lotti da confrontare.|使用卡片上的对比按钮选择最多两个账号。|اختر حسابين كحد أقصى بزر المقارنة.|카드의 비교 버튼으로 최대 2개를 선택하세요.|Selecciona hasta dos cuentas con el botón de comparar.',
+ remove:'Убрать|Remove|Rimuovi|移除|إزالة|제거|Quitar',add:'Добавить|Add|Aggiungi|添加|إضافة|추가|Añadir',
+ helpIntro:'Справочник магазина. Ответы по готовой базе, не ИИ. Переписка не отправляется на сервер.|Shop guide. Preset answers, not AI. Messages stay on this page.|Guida con risposte predefinite, non IA. I messaggi restano qui.|商店指南：预设回答，非人工智能。消息仅保留在此页面。|دليل المتجر بإجابات جاهزة، وليس ذكاءً اصطناعياً. الرسائل تبقى هنا.|미리 작성한 답변을 제공하며 AI가 아닙니다. 메시지는 이 페이지에만 남습니다.|Guía con respuestas predefinidas, no IA. Los mensajes se quedan aquí.',
+ unknown:'В базе нет точного ответа. Нажми «Написать MrFreeman» — это откроет личный чат с продавцом.|No exact answer. Contact MrFreeman for a private chat.|Nessuna risposta precisa. Scrivi a MrFreeman.|没有准确答案，请联系 MrFreeman。|لا توجد إجابة دقيقة. راسل MrFreeman.|정확한 답변이 없습니다. MrFreeman에게 문의하세요.|No hay respuesta exacta. Contacta con MrFreeman.',
+ question:'Задать вопрос|Ask a question|Fai una domanda|输入问题|اطرح سؤالاً|질문 입력|Haz una pregunta',
+ guarantee:'Гарантия|Guarantee|Garanzia|保障|الضمان|보증|Garantía',
+ deal:'Как купить?|How to buy?|Come acquistare?|如何购买？|كيف أشتري؟|구매 방법|¿Cómo compro?',
  million:'млн|M|mln|百万|مليون|백만|M',billion:'млрд|B|mld|十亿|مليار|십억|mil M'
 };
-for(const k of Object.keys(T))T[k]=T[k].split('|');
-const li=()=>langs.indexOf(lang);
-const t=k=>T[k][li()];
-const nf=new Map(langs.map(l=>[l,new Intl.NumberFormat(l,{maximumFractionDigits:2})]));
+for(const k in TXT)TXT[k]=TXT[k].split('|');
+const li=()=>LANG.indexOf(lang),t=k=>TXT[k][li()];
+const nf=new Map(LANG.map(l=>[l,new Intl.NumberFormat(l,{maximumFractionDigits:2})]));
 const num=n=>nf.get(lang).format(n);
-const sym=()=>({rub:'₽',usd:'$',eur:'€'})[cur];
-const cashFmt=new Map();
-function money(n){
- const k=lang+cur;
- if(!cashFmt.has(k))cashFmt.set(k,new Intl.NumberFormat(lang,{
-   style:'currency',currency:cur.toUpperCase(),currencyDisplay:'narrowSymbol',
-   minimumFractionDigits:0,maximumFractionDigits:2
- }));
- return cashFmt.get(k).format(n/rates[cur]);
-}
 function power(n){
- if(lang==='zh-Hans')return n>=1e8?num(n/1e8)+'亿':n>=1e4?num(n/1e4)+'万':num(n);
- if(lang==='ko')return n>=1e8?num(n/1e8)+'억':n>=1e4?num(n/1e4)+'만':num(n);
+ if(lang==='zh-Hans'||lang==='ko'){const zh=lang==='zh-Hans';return n>=1e8?num(n/1e8)+(zh?'亿':'억'):n>=1e4?num(n/1e4)+(zh?'万':'만'):num(n)}
  return n>=1e9?num(n/1e9)+' '+t('billion'):n>=1e6?num(n/1e6)+' '+t('million'):num(n);
 }
-
-const PATH={
- inf:'m4 3 4 1.5 10.2 11.7-2.8 2.5L5 7 4 3Zm10 15.7 4.8-4.6m-2 3.7 3.5 3.4',
- rider:'M8.5 17a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0Zm13.5 0a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0ZM5.3 17l4-6h4l2.4 3.5M19 17 15.5 6H12m-2.7 5 3.3 6H5.3',
- archer:'M4 4c8.5-.4 16.5 7.5 16 16L4 4Zm0 16L17 7m-4 0h4v4M4 17v3h3',
- garrison:'m12 2 8.5 3v6.3c0 4.5-3.3 8-8.5 10.7-5.2-2.7-8.5-6.2-8.5-10.7V5L12 2ZM8 8h2v2h4V8h2v4l-1 1v3H9v-3l-1-1V8Z',
- siege:'M3 17h17M7 17l4.6-9L16 17m-11-4L17.5 4M15 4l2.6-.4 1.3 2.1v3.5l1.8 1.2M8 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm11 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
- hero:'m12 2 8 3v6c0 4.4-3.2 8.1-8 10.6C7.2 19.1 4 15.4 4 11V5l8-3Zm-4 10 4-3.5 4 3.5',
- beast:'M7 16c1.6-1.6 2.6-4.3 5-4.3s3.5 2.7 5 4.3c1.8 2 .6 4.2-1.6 4.2-1.4 0-2.2-.7-3.4-.7s-2 .7-3.4.7C6.4 20.2 5.2 18 7 16ZM6.2 9.8c1.4 3-1.1 4.1-2.3 1.4s1.1-4.1 2.3-1.4ZM10.4 6.7c.3 3.4-2.7 3.6-3 .2s2.7-3.7 3-.2Zm6.2.2c-.3 3.4-3.3 3.2-3-.2s3.3-3.2 3 .2Zm3.5 4.3c-1.2 2.7-3.7 1.6-2.3-1.4s3.5-1.3 2.3 1.4Z',
- whale:'M3 11c2.5-.5 4.9.4 6.3 2.1 2.3-1.7 5.6-2.2 8-.6l3.7-3-.4 3.2 1.4 1.5-4.2.8c-.9 3-3.8 5-7 5-4.3 0-7.8-3.1-7.8-9ZM8 9V7c0-1.7 1.4-2.7 2.8-2.7M8 7c0-1.5-1-2.4-2.2-2.6M6.4 14h.2',
- crown:'m3 7 5.3 3.3L12 4l3.7 6.3L21 7l-2.4 10H5.4L3 7Zm3.5 13h11',
+function el(tag,cls='',text=''){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=='')n.textContent=text;return n}
+const svgNS='http://www.w3.org/2000/svg',svg=tag=>document.createElementNS(svgNS,tag);
+const paths={
+ inf:'m4 3 4 1.5 10 12-3 2.5L5 7 4 3Zm10 16 5-5m-2 4 4 3',
+ rider:'M8.5 17a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0Zm13.5 0a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0ZM5 17l4-6h4l3 4m3 2L15 6h-3',
+ archer:'M4 4c8-.4 16 7.5 16 16L4 4Zm0 16L17 7m-4 0h4v4',
+ garrison:'m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5l8-3ZM8 8h2v2h4V8h2v4l-1 1v3H9v-3l-1-1Z',
+ siege:'M3 17h17M7 17l5-9 4 9M5 13 18 4l2 5M8 20a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm11 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
+ hero:'m12 2 8 3v6c0 4-3 8-8 11-5-3-8-7-8-11V5l8-3Zm-4 10 4-4 4 4',
+ beast:'M7 16c2-2 3-5 5-5s3 3 5 5c2 2 0 5-2 4-2-1-4-1-6 0-2 1-4-2-2-4ZM5 9c2 3 0 5-2 2s0-5 2-2Zm5-3c1 4-2 5-3 1s2-5 3-1Zm6 1c-1 4-4 3-3-1s4-3 3 1Zm5 4c-2 3-4 1-2-2s4-1 2 2Z',
+ whale:'M3 11c3-1 5 1 6 2 3-2 6-2 8 0l4-4-1 4 2 1-4 1c-1 4-5 5-8 5-5 0-7-4-7-9ZM8 9V7c0-2 1-3 3-3M8 7c0-2-1-3-3-3',
+ star:'m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.1-5.5-2.9-5.5 2.9 1.1-6.1-4.5-4.4 6.2-.9Z',
  rank:'m12 3 7 3v6l-7 6-7-6V6l7-3Zm-3 7 3-2 3 2',
- star:'m12 3 2.7 5.6 6.2.9-4.5 4.4 1.1 6.1-5.5-2.9-5.5 2.9 1.1-6.1-4.5-4.4 6.2-.9L12 3Z',
- price:'M3 5h8l10 10-6 6L3 9V5Zm4 3h.2',
- power:'m13 2-9 12h7l-.6 8L20 9h-7l.9-7Z',
- transport:'M3 16V7h10v9m0-6h4l3 4v2h-2M3 16h2m4 0h5M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
- skins:'m8 4-4 2-2 5 4 2 2-3v10h8V10l2 3 4-2-2-5-4-2-4 3-4-3Z',
- binding:'m9 15 6-6m-5-.5L13.5 5a4 4 0 0 1 5.6 5.6L16 13.7m-2 1.8-3.5 3.5a4 4 0 0 1-5.6-5.6L8 10.3',
- arena:'M6 4h12v5c0 3.7-2.6 6-6 6s-6-2.3-6-6V4Zm0 2H3v2c0 2 1.3 3.5 3.5 4M18 6h3v2c0 2-1.3 3.5-3.5 4M12 15v4m-4 2h8m-6-2h4',
- extra:'m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Z',
- details:'M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5',
- play:'m8 5 11 7-11 7V5Z',buy:'M3 5h3l2.1 10h9.7L20 8H7m3 11h.2m6.8 0h.2',
- vibrate:'M9 4h6v16H9zM5 8l-2 4 2 4m14-8 2 4-2 4',
- filter:'M3 7h7m4 0h7M3 17h11m4 0h3M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
- reset:'M4 10a8 8 0 1 1 1.4 7M4 5v5h5',
- back:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-4 5-5 5 5m-5-4v10',
+ crown:'m3 7 5 3 4-6 4 6 5-3-2.5 10h-13L3 7Zm4 13h10',
+ price:'M3 5h8l10 10-6 6L3 9V5Zm4 3h.1',power:'m13 2-9 12h7l-1 8 10-13h-8Z',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
- zoom:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.5 4.5L21 21M7 10h6m-3-3v6',
- sort:'M4 6h16M4 12h11m-11 6h6',chat:'M3 4h18v13H9l-6 4V4Zm5 5h9m-9 4h6',
- send:'m3 10 18-7-5 18-5-7-8-4Zm8 4L21 3',plus:'M4 12h16M12 4v16',
- grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
+ filter:'M3 7h7m4 0h7M3 17h11m4 0h3M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+ chat:'M3 4h18v13H9l-6 4V4Zm5 5h9m-9 4h6',send:'m3 10 18-7-5 18-5-7-8-4Zm8 4L21 3',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ compare:'M5 20V9h5v11H5Zm9 0V4h5v16h-5Z',back:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-4 5-5 5 5m-5-4v10',
+ play:'m8 5 11 7-11 7Z',buy:'M3 5h3l2 10h10l2-7H7m3 11h.2m7 0h.2',
+ details:'M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5',link:'m8 16 8-8m-5-1 3-3a4 4 0 0 1 6 6l-3 3m-4 4-3 3a4 4 0 0 1-6-6l3-3',
+ zoom:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1 5 6 6M7 10h6m-3-3v6',
+ transport:'M3 16V7h11v9m0-6h3l4 4v2h-3M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'
 };
-function svgEl(tag){return document.createElementNS(NS,tag)}
-const sprite=svgEl('svg');
-sprite.setAttribute('class','sprite');sprite.setAttribute('aria-hidden','true');
-for(const [id,d] of Object.entries(PATH)){
- const s=svgEl('symbol'),p=svgEl('path');s.id='gl-'+id;s.setAttribute('viewBox','0 0 24 24');
- p.setAttribute('d',d);s.append(p);sprite.append(s);
-}
+const sprite=svg('svg');sprite.setAttribute('class','sprite');sprite.setAttribute('aria-hidden','true');
+for(const [k,d] of Object.entries(paths)){const s=svg('symbol'),p=svg('path');s.id='ic-'+k;s.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',d);s.append(p);sprite.append(s)}
 document.body.prepend(sprite);
-function icon(id){
- const s=svgEl('svg'),u=svgEl('use');s.setAttribute('class','ico');s.setAttribute('viewBox','0 0 24 24');
- s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');u.setAttribute('href','#gl-'+id);s.append(u);return s;
-}
-document.querySelectorAll('[data-icon]').forEach(n=>n.replaceWith(icon(n.dataset.icon)));
+function ic(k){const s=svg('svg'),u=svg('use');s.setAttribute('class','ico');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');u.setAttribute('href','#ic-'+k);s.append(u);return s}
+document.querySelectorAll('[data-ic]').forEach(n=>n.replaceWith(ic(n.dataset.ic)));
+function parts(n,k,text){n.replaceChildren(ic(k),document.createTextNode(text));return n}
+function label(n,s){n.title=s;n.setAttribute('aria-label',s)}
+function pressed(n,v){n.setAttribute('aria-pressed',String(v))}
+function btn(s,fn){const b=el('button','',s);b.type='button';b.onclick=fn;return b}
+function link(url,cls='btn'){const a=el('a',cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function claws(){
- const s=svgEl('svg');s.setAttribute('class','slashes');s.setAttribute('viewBox','0 0 40 36');
- s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');
- for(const d of [
-   'M14 2 9 12l2-1-8 19 7-9-1 4L18 5l-3 2 3-6Z',
-   'M25 1 20 13l2-1-9 22 8-11-1 4L30 4l-4 3 2-6Z',
-   'M36 3 32 13l2-1-8 19 7-9-1 4 8-20-4 3 2-6Z'
- ]){const p=svgEl('path');p.setAttribute('d',d);p.setAttribute('fill','currentColor');s.append(p)}
- return s;
+ const s=svg('svg');s.setAttribute('viewBox','0 0 40 36');s.setAttribute('class','slash');s.setAttribute('aria-hidden','true');
+ for(const d of ['M14 2 9 12l2-1-8 19 7-9-1 4L18 5l-3 2 3-6Z','M25 1 20 13l2-1-9 22 8-11-1 4L30 4l-4 3 2-6Z','M36 3 32 13l2-1-8 19 7-9-1 4 8-20-4 3 2-6Z']){
+  const p=svg('path');p.setAttribute('d',d);p.setAttribute('fill','currentColor');s.append(p)
+ }return s
 }
-
+function digits(s){return String(s??'').normalize('NFKC').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/٫/g,'.').replace(/٬/g,'')}
+const norm=s=>digits(s).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const key=s=>norm(s).replace(/₽/g,'руб').replace(/[^\p{L}\p{N}]/gu,'');
+const yes=s=>/^(да|yes|true|1|✅|кит|whale|топ|top|si|sì|sí|是|예|نعم)$/.test(norm(s));
+function url(s){
+ s=String(s||'').trim();if(!s||/\s/.test(s))return '';
+ if(!s.includes(':')&&/^[\w-]+\.[\w.-]+\//.test(s))s='https://'+s;
+ try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
 const TYPES=[
  ['inf','ПЕХОТА|Infantry|Fanteria|步兵|مشاة|보병|Infantería',/пех|инф|infantry|infanter|fanteria|步兵|مشاة|보병/],
  ['rider','РАЙДЕРЫ|Riders|Rider|骑兵|فرسان|기병|Jinetes',/райд|rider|кав|骑兵|فرسان|기병|jinet/],
  ['archer','ЛУЧНИКИ|Archers|Arcieri|弓兵|رماة السهام|궁병|Arqueros',/луч|стрел|archer|arcier|shooter|tirator|tirador|артиллер|artiller|弓兵|射手|رماة|قناص|궁병|사수|arquer/],
  ['garrison','ГАРНИЗОН|Garrison|Guarnigione|驻防|حامية|주둔|Guarnición',/гарнизон|гарризон|garrison|guarn|группировк|驻防|حامية|주둔/],
  ['siege','ОСАДА|Siege|Assedio|攻城|حصار|공성|Asedio',/осад|siege|assedio|攻城|حصار|공성|asedio/]
-].map(([id,names,re])=>({id,names:names.split('|'),re}));
-
-const COLS={
- no:'номер лота|№ лота|lot number|lot id|lot no|номер|id',
- title:'title|название|лот|lot',type:'type|тип|тип войск|типы войск|метки',
- transport:'transport|транспорт|транспортный цех|цех',
- hero:'heroPower|сила героя|мощь героя|герой|hero',
- beast:'beastPower|сила зверя|мощь зверя|зверь|beast',
+].map(([id,s,re])=>({id,n:s.split('|'),re}));
+const COL={
+ no:'номер лота|№ лота|lot number|lot id|lot no|номер|id',title:'title|название|лот|lot',type:'type|тип|тип войск|типы войск|метки',
  total:'общая мощь аккаунта|мощь аккаунта|общая мощность аккаунта|мощность аккаунта|общая сила аккаунта|сила аккаунта|общая мощь|общая мощность|общая сила|totalPower|accountPower|total account power|мощь|power',
- skins:'skins|облики',price:'priceRub|цена руб|цена ₽|цена в рублях|цена|price',
- start:'startPrice|начальная цена|старая цена|цена до скидки|old_price',
- bound:'bound|привязка|привязки|linked',top:'top|топ|топ цена/качество',
- vip:'vip|vip уровень|уровень vip',
- video:'post|videoUrl|видео|обзор|ссылка на видео|видео обзор|ссылка на обзор|пост',
- photo:'photo|preview|превью|обложка|фото|photoUrl',
- desc:'desk|desc|описание|description',whale:'isWhale|кит|whale',
+ hero:'heroPower|сила героя|мощь героя|герой|hero',beast:'beastPower|сила зверя|мощь зверя|зверь|beast',
+ transport:'transport|транспорт|транспортный цех|цех',skins:'skins|облики',bound:'bound|привязка|привязки|linked',
+ price:'priceRub|цена руб|цена ₽|цена в рублях|цена|price',old:'startPrice|начальная цена|старая цена|цена до скидки|old_price',
+ top:'top|топ|топ цена/качество',vip:'vip|vip уровень|уровень vip',whale:'isWhale|кит|whale',
+ post:'post|videoUrl|видео|обзор|ссылка на видео|видео обзор|ссылка на обзор|пост|ссылка на пост',
+ photo:'photo|preview|превью|обложка|фото|photoUrl',desc:'desc|desk|описание|description',
  status:'status|статус|статус продажи',sold:'sold|isSold|продан|продано',
  heroes:'S герои|S heroes',arena:'арена|arena',extra:'особое|extra'
 };
-function digits(v){
- return String(v??'').normalize('NFKC')
-   .replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632))
-   .replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776))
-   .replace(/٫/g,'.').replace(/٬/g,'');
-}
-const norm=v=>digits(v).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
-const key=v=>norm(v).replace(/₽/g,'руб').replace(/[^\p{L}\p{N}]+/gu,'');
-const present=v=>!!v&&!['-','—','n/a'].includes(norm(v));
-const yes=v=>/^(да|yes|true|1|✅|кит|whale|топ|top|si|sì|sí|是|예|نعم)$/.test(norm(v));
-function safeURL(v){
- let s=String(v||'').trim();if(!s||/\s/.test(s))return '';
- if(!s.includes(':')&&/^[\w-]+\.[\w.-]+\//.test(s))s='https://'+s;
- try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}
-}
 function tsv(text){
- text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
- const rows=[];let row=[],cell='',quoted=false;
- function end(){row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}
+ text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const rows=[];let row=[],cell='',quoted=false;
+ function end(){row.push(cell);if(row.some(c=>c.trim()))rows.push(row);row=[];cell=''}
  for(let i=0;i<text.length;i++){
-   const c=text[i];
-   if(quoted){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+='"';i++}else quoted=false}
-   else if(c==='"'&&cell==='')quoted=true;
-   else if(c==='\t'){row.push(cell);cell=''}else if(c==='\n')end();else cell+=c;
- }
- if(quoted)throw Error('TSV');end();return rows;
+  const c=text[i];if(quoted){if(c!=='"')cell+=c;else if(text[i+1]==='"'){cell+='"';i++}else quoted=false}
+  else if(c==='"'&&!cell)quoted=true;else if(c==='\t'){row.push(cell);cell=''}else if(c==='\n')end();else cell+=c
+ }if(quoted)throw Error('TSV');end();return rows
 }
-const UNIT_SCALE={
- 'млрд':1e9,'b':1e9,'bn':1e9,'млн':1e6,'кк':1e6,'kk':1e6,'м':1e6,'m':1e6,
- 'тыс':1e3,'к':1e3,'k':1e3
-};
+const UNITS={'млрд':1e9,b:1e9,bn:1e9,'млн':1e6,'кк':1e6,kk:1e6,'м':1e6,m:1e6,'тыс':1e3,'к':1e3,k:1e3};
 function amount(raw,isPower=false,headerUnit=''){
- const s=norm(raw).replace(/(?:рублей|рубля|рубль|руб\.?|rub|₽)$/,'').trim();
- const m=s.match(/^(\d[\d\s.,]*?)\s*(млрд|bn|b|млн|кк|kk|м|m|тыс|к|k)?\.?$/i);
- if(!m)return null;
- const unit=m[2]||headerUnit;
- let x=m[1].replace(/\s/g,'');
+ const s=norm(raw).replace(/(?:рублей|рубля|рубль|руб\.?|rub|₽)$/,'').trim(),m=s.match(/^(\d[\d\s.,]*?)\s*(млрд|bn|b|млн|кк|kk|м|m|тыс|к|k)?\.?$/);
+ if(!m)return null;const unit=m[2]||headerUnit;let x=m[1].replace(/\s/g,'');
  const grouped=!unit&&/^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(x);
  if(grouped)x=x.replace(/[.,]/g,'');else if(!/^\d+(?:[.,]\d+)?$/.test(x))return null;
- const n=Number(x.replace(',','.'));
- const scale=unit?UNIT_SCALE[unit]:isPower&&!grouped&&!/\d\s+\d/.test(s)&&n>0&&n<10000?1e6:1;
- const out=Math.round(n*scale);return Number.isSafeInteger(out)?out:null;
+ const n=Number(x.replace(',','.')),scale=unit?UNITS[unit]:isPower&&!grouped&&!/\d\s+\d/.test(s)&&n>0&&n<10000?1e6:1;
+ const out=Math.round(n*scale);return Number.isSafeInteger(out)?out:null
 }
 function strongest(raw){
- const values=raw.split('/').map(part=>{
-   const s=part.trim(),direct=amount(s,true);if(direct!==null)return direct;
-   const m=s.match(/(?:^|\s)(\d[\d\s.,]*(?:млрд|млн|тыс|кк|[mkкм])?)\.?$/i);
-   return m?amount(m[1],true):null;
- }).filter(x=>x!==null);
- return values.length?Math.max(...values):null;
+ const a=raw.split('/').map(v=>{const n=amount(v,true);if(n!==null)return n;const m=v.trim().match(/(?:^|\s)(\d[\d\s.,]*(?:млрд|млн|тыс|кк|[mkкм])?)\.?$/i);return m?amount(m[1],true):null}).filter(v=>v!==null);
+ return a.length?Math.max(...a):null
 }
-function lotNumber(v){
- const s=String(v||'').trim();
- const m=s.match(/(?:№|#|лот|lot(?:to)?)\s*[№#:]?\s*(\d{1,30})(?!\d)/i)||s.match(/^(\d{1,30})(?:\D|$)/);
- return m?m[1]:'';
-}
-function sold(v){
- const s=norm(v);
- return !/(не\s+продан|not\s+sold)/.test(s)&&/(?:^|[^а-яa-z])(?:продан[аоы]?|sold|vendut[oa])(?:$|[^а-яa-z])/.test(s);
-}
-
-/* Пометка в описании. Проверяем строки отдельно, чтобы обычная фраза
-   вроде «такой герой был продан отдельно» не скрыла весь аккаунт.
-   Примеры пометок: продан, ✅ ПРОДАН, Аккаунт продан, Статус: продан. */
-function soldInDescription(value){
- return String(value??'').split(/\r\n?|\n/).some(line=>{
-   const words=norm(line).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-   return /^(?:(?:статус|статус продажи) )?(?:(?:аккаунт|лот) )?продан$/.test(words);
- });
-}
-
-function totalColumns(headers){
- const result=[];
- const units=['','млн','кк','m','млрд','b','тыс','k'];
- for(const alias of COLS.total.split('|')){
-   for(const unit of units){
-     const wanted=key(alias+unit);
-     headers.forEach((h,index)=>{
-       if(h===wanted&&!result.some(c=>c.index===index))result.push({index,unit});
-     });
-   }
- }
- return result;
-}
-function readTotal(row,columns){
- for(const {index,unit} of columns){
-   const s=norm(row[index]).replace(/^⚡\s*/u,'')
-     .replace(/^(?:(?:общая\s+)?(?:мощь|мощность|сила)(?:\s+аккаунта)?|(?:total\s+)?account\s+power)\s*:\s*/i,'');
-   const value=amount(s,true,unit);
-   if(value!==null)return value;
- }
- return null;
+function lotNo(v){const m=v.match(/(?:№|#|лот|lot(?:to)?)\s*[№#:]?\s*(\d{1,30})(?!\d)/i)||v.match(/^(\d{1,30})(?:\D|$)/);return m?m[1]:''}
+function sold(v){const s=norm(v);return !/(не\s+продан|not\s+sold)/.test(s)&&/(?:^|[^а-яa-z])(?:продан[аоы]?|sold|vendut[oa])(?:$|[^а-яa-z])/.test(s)}
+function soldDesc(v){return String(v||'').split(/\r\n?|\n/).some(s=>/^(?:(?:статус|статус продажи) )?(?:(?:аккаунт|лот) )?продан$/.test(norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim()))}
+function postKey(v){
+ try{const u=new URL(v);if(!['t.me','www.t.me','telegram.me'].includes(u.hostname)||u.port)return '';
+ const m=u.pathname.match(/^\/(?:s\/)?([a-z][a-z0-9_]{3,31})\/([1-9]\d{0,15})\/?$/i);return m?m[1].toLowerCase()+'/'+m[2]:''}catch{return ''}
 }
 function build(text){
  const rows=tsv(text),hdr=(rows.shift()||[]).map(key),ix={};
- for(const [k,names] of Object.entries(COLS))ix[k]=names.split('|').map(v=>hdr.indexOf(key(v))).filter(i=>i>=0);
- if(!ix.no.length&&!ix.title.length&&!ix.price.length)throw Error('SCHEMA');
- const totalCols=totalColumns(hdr),out=[],counts=new Map();
- for(const [i,row] of rows.entries()){
-   const r={};
-   for(const k of Object.keys(COLS))r[k]=ix[k].map(j=>(row[j]||'').trim()).find(present)||'';
-   if(!r.no&&!r.title&&!r.price)continue;
-
-   /* Исключаем строку из общего источника данных — до поиска,
-      сортировки, подсчёта избранного и создания карточек. */
-   if(ix.desc.some(j=>soldInDescription(row[j])))continue;
-   if([r.status,r.sold,r.title,r.no].some(sold)||yes(r.sold)||/^(бронь|в брони|reserved|prenotato)$/.test(norm(r.status)))continue;
-
-   const id=lotNumber(r.no)||lotNumber(r.title),video=safeURL(r.video);
-   const candidates=[id,video?'url:'+video:'',r.title?'title:'+norm(r.title):''].filter(Boolean);
-   for(const c of candidates)counts.set(c,(counts.get(c)||0)+1);
-   const l={i,r,id,candidates,video,photo:safeURL(r.photo),price:amount(r.price),old:amount(r.start),
-     total:readTotal(row,totalCols),hero:strongest(r.hero),beast:strongest(r.beast),
-     vip:digits(r.vip).replace(/^vip\s*[:#№-]?\s*/i,'').trim(),
-     whale:yes(r.whale),top:yes(r.top),types:TYPES.filter(ty=>ty.re.test(norm(r.type)))};
-   l.discount=l.price!==null&&l.old!==null&&l.old>0&&l.old>l.price
-     ?100*(l.old-l.price)/l.old:0;
-   l.search=norm([id,r.no,r.title,r.type,r.desc,r.heroes,r.extra,r.arena,r.hero,r.beast,r.transport,r.skins,
-     r.bound,l.vip?'VIP '+l.vip:'',...l.types.flatMap(ty=>ty.names)].join(' '));
-   out.push(l);
+ for(const [k,s] of Object.entries(COL))ix[k]=s.split('|').map(v=>hdr.indexOf(key(v))).filter(i=>i>=0);
+ if(!ix.no.length&&!ix.title.length&&!ix.price.length)throw Error('schema');
+ const totalCols=[];
+ for(const alias of COL.total.split('|'))for(const unit of ['',...Object.keys(UNITS)]){
+  const i=hdr.indexOf(key(alias+unit));if(i>=0&&!totalCols.some(c=>c.i===i))totalCols.push({i,unit})
  }
- for(const l of out)l.fid=l.candidates.find(c=>counts.get(c)===1)||'';
- return out;
+ const result=[],counts=new Map();
+ for(const [i,row] of rows.entries()){
+  const r={};for(const k in COL)r[k]=ix[k].map(j=>(row[j]||'').trim()).find(v=>v&&!['—','-','n/a'].includes(norm(v)))||'';
+  if(!r.no&&!r.title&&!r.price)continue;
+  if(ix.desc.some(j=>soldDesc(row[j]))||[r.status,r.sold,r.title,r.no].some(sold)||yes(r.sold)||/^(бронь|в брони|reserved|prenotato)$/.test(norm(r.status)))continue;
+  const id=lotNo(r.no)||lotNo(r.title),post=url(r.post),candidates=[id,post?'url:'+post:'',r.title?'title:'+norm(r.title):''].filter(Boolean);
+  candidates.forEach(c=>counts.set(c,(counts.get(c)||0)+1));
+  let total=null;for(const c of totalCols){total=amount(norm(row[c.i]).replace(/^⚡\s*/u,'').replace(/^(?:(?:общая\s+)?(?:мощь|мощность|сила)(?:\s+аккаунта)?|(?:total\s+)?account\s+power)\s*:\s*/i,''),true,c.unit);if(total!==null)break}
+  const l={i,r,id,post,pk:postKey(post),photo:url(r.photo),candidates,total,price:amount(r.price),old:amount(r.old),hero:strongest(r.hero),beast:strongest(r.beast),
+   vip:digits(r.vip).replace(/^vip\s*[:#№-]?\s*/i,'').trim(),whale:yes(r.whale),top:yes(r.top),types:TYPES.filter(x=>x.re.test(norm(r.type)))};
+  l.discount=l.old>0&&l.price!==null&&l.old>l.price?100*(l.old-l.price)/l.old:0;
+  l.search=norm([id,r.no,r.title,r.type,r.desc,r.heroes,r.extra,r.arena,r.hero,r.beast,r.transport,r.skins,r.bound,'VIP '+l.vip,...l.types.flatMap(x=>x.n)].join(' '));
+  result.push(l)
+ }
+ result.forEach(l=>l.fid=l.candidates.find(c=>counts.get(c)===1)||'');return result
 }
 
-function el(tag,cls='',text=''){
- const n=document.createElement(tag);if(cls)n.className=cls;if(text!=='')n.textContent=text;return n;
+/* Курсы. Суммы и фильтры хранятся в рублях. Без достоверного курса
+   не показываем фиктивную цену в евро или долларах. */
+const fxGood=v=>Number.isFinite(v)&&v>0;
+function validFX(v){
+ return v&&fxGood(v.USD)&&fxGood(v.EUR)&&typeof v.date==='string'&&Number.isFinite(Date.parse(v.date))&&Number.isFinite(v.fetched)
 }
-function parts(node,glyph,text){node.replaceChildren(icon(glyph),document.createTextNode(text));return node}
-function btn(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
-function link(url,cls='btn'){
- const a=el('a',cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+let fx=savedJSON('fx_v2',null);if(!validFX(fx))fx=null;
+let fxBusy=false,fxError=false,fxFromCache=!!fx;
+function rate(code=cur){
+ if(code==='RUB')return 1;
+ if(fxMode==='shop')return code==='USD'?SHOP_USD:SHOP_EUR;
+ return fx?.[code]??null
 }
-function label(n,text){n.setAttribute('aria-label',text);n.title=text}
-function pressed(n,on){n.setAttribute('aria-pressed',String(on))}
-function haptic(){
- if(!$('haptics').checked)return;
+function displayCurrency(){return fxGood(rate())?cur:'RUB'}
+function money(rub){
+ const c=displayCurrency(),n=rub/rate(c);
+ return (c==='RUB'?'':'≈ ')+new Intl.NumberFormat(lang,{style:'currency',currency:c,currencyDisplay:'narrowSymbol',maximumFractionDigits:2,minimumFractionDigits:0}).format(n)
+}
+function rateDate(){return fx?new Intl.DateTimeFormat(lang,{year:'numeric',month:'short',day:'numeric',timeZone:'Europe/Moscow'}).format(new Date(fx.date)):''}
+function fxUI(){
+ const ref=cur==='RUB'?'USD':cur,r=rate(ref);
+ const bits=[t(fxMode==='shop'?'shop':'cb')];
+ if(fxGood(r))bits.push('1 '+ref+' = '+num(r)+' ₽');
+ if(fxMode==='cb'&&fx)bits.push(rateDate());
+ if(fxMode==='cb'&&fxFromCache&&fx)bits.push(t('cache'));
+ if(fxBusy)bits.push(t('loading'));else if(fxMode==='cb'&&fxError)bits.push(t('fxFail'));
+ bits.push(t('indicative'));$('fxSummary').textContent=bits.join(' · ');
+ $('fxRefresh').textContent=fxBusy?t('loading'):t('refresh');$('fxRefresh').disabled=fxBusy;
+ $('fxMode').value=fxMode;$('cur').value=cur;
+ $('priceLabel').textContent=t('price')+' · '+displayCurrency();
+ label($('min'),t('price')+' '+t('from')+' · '+displayCurrency());label($('max'),t('price')+' '+t('to')+' · '+displayCurrency())
+}
+async function getFX(force=false){
+ if(fxBusy)return;
+ if(!force&&fx&&Date.now()-fx.fetched<30*60*1000){fxUI();return}
+ fxBusy=true;fxError=false;fxUI();
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9500);
  try{
-   const app=window.Telegram?.WebApp;
-   if(['android','android_x','ios'].includes(app?.platform)&&app.isVersionAtLeast?.('6.1')&&app.HapticFeedback){
-     app.HapticFeedback.selectionChanged();return;
-   }
-   if(matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(10);
- }catch{}
+  const res=await fetch(FX_URL,{signal:ctl.signal,cache:'no-store',credentials:'omit'});if(!res.ok)throw Error();
+  const d=await res.json(),out={date:d.Date,fetched:Date.now()};
+  for(const c of ['USD','EUR']){const v=d.Valute?.[c];if(!v||!fxGood(v.Value)||!fxGood(v.Nominal))throw Error();out[c]=v.Value/v.Nominal}
+  if(!validFX(out))throw Error();fx=out;fxFromCache=false;save('fx_v2',JSON.stringify(fx))
+ }catch{fxError=true;fxFromCache=!!fx}
+ finally{clearTimeout(timer);fxBusy=false;fxUI();writePrices();render();if($('cmpDialog').open)drawCompare()}
 }
-function badge(v){
- const n=/^\d{1,2}$/.test(v)?Number(v):0;
- const tier=n<1||n>18?0:n===18?6:n>=16?5:n>=13?4:n>=10?3:n>=6?2:1;
- return parts(el('span','tag vip v'+tier),tier===6?'crown':'rank','VIP '+v);
+
+/* Только публичные Telegram-посты. Внешнюю разметку не вставляем в страницу. */
+function cdn(raw){
+ const s=url(raw);if(!s)return '';const u=new URL(s);
+ if(u.port||!['telegram.org','cdn-telegram.org','cdn-telegram.me','telesco.pe','t.me'].some(h=>u.hostname===h||u.hostname.endsWith('.'+h)))return '';
+ return /\.(mp4|mov|webm|m3u8)$/i.test(u.pathname)?'':s
 }
-function binding(raw){
- const v=norm(raw).replace(/[🔒🔓\uFE0F]/gu,'').trim();
+function coverFromHTML(html,pk){
+ if(typeof html!=='string'||html.length>1600000)return '';
+ const tmp=document.createElement('template');tmp.innerHTML=html;
+ const root=[...tmp.content.querySelectorAll('[data-post]')].find(n=>(n.getAttribute('data-post')||'').toLowerCase()===pk);
+ if(!root||/media is too big/i.test(root.textContent))return '';
+ for(const n of root.querySelectorAll('.tgme_widget_message_video_thumb,video[poster],.tgme_widget_message_photo_wrap,.tgme_widget_message_photo')){
+  if(n.closest('[data-post]')!==root||n.closest('.tgme_widget_message_reply,.tgme_widget_message_link_preview'))continue;
+  const m=(n.getAttribute('style')||'').match(/background(?:-image)?\s*:[^;]*?url\(\s*(?:"([^"]+)"|'([^']+)'|([^)\s]+))\s*\)/i);
+  const v=cdn(n.getAttribute('poster'))||cdn(m&&(m[1]||m[2]||m[3]))||cdn(n.matches('img')?n.getAttribute('src'):n.querySelector('img[src]')?.getAttribute('src'));
+  if(v)return v
+ }return ''
+}
+const coverCache=new Map(),inflight=new Map(),queue=[];let busy=0,pause=0;
+const oldCovers=savedJSON('public_post_covers_v1',[]);
+if(Array.isArray(oldCovers))for(const x of oldCovers.slice(-120)){
+ if(Array.isArray(x)&&typeof x[0]==='string'&&x[2]>Date.now()&&cdn(x[1]))coverCache.set(x[0],{u:x[1],end:x[2]})
+}
+async function fetchCover(pk){
+ if(Date.now()<pause)return '';
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7500);
+ try{
+  const endpoint=new URL(RELAY);endpoint.searchParams.set('url','https://t.me/'+pk+'?embed=1&mode=tme');
+  const r=await fetch(endpoint,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok){if(r.status===429||r.status>=500)pause=Date.now()+60000;return ''}
+  return coverFromHTML((await r.json()).contents,pk)
+ }catch{pause=Date.now()+15000;return ''}finally{clearTimeout(timer)}
+}
+function pump(){
+ while(busy<2&&queue.length){
+  const job=queue.shift();busy++;
+  fetchCover(job.pk).then(u=>{
+   coverCache.set(job.pk,{u,end:Date.now()+(u?7200000:300000)});
+   if(u)save('public_post_covers_v1',JSON.stringify([...coverCache].filter(([,x])=>x.u&&x.end>Date.now()).slice(-120).map(([k,v])=>[k,v.u,v.end])));
+   job.done(u)
+  }).catch(()=>job.done('')).finally(()=>{inflight.delete(job.pk);busy--;pump()})
+ }
+}
+function getCover(pk){
+ const old=coverCache.get(pk);if(old&&old.end>Date.now())return Promise.resolve(old.u);
+ if(inflight.has(pk))return inflight.get(pk);
+ let done;const p=new Promise(r=>done=r);inflight.set(pk,p);queue.push({pk,done});pump();return p
+}
+const jobs=new WeakMap();
+const observer='IntersectionObserver' in window?new IntersectionObserver(es=>{
+ for(const e of es)if(e.isIntersecting){observer.unobserve(e.target);const run=jobs.get(e.target);jobs.delete(e.target);if(e.target.isConnected&&run)run()}
+},{rootMargin:'160px'}):null;
+function title(l){return l.id?t('lot')+' №'+l.id:l.r.title||t('lot')+' '+(l.i+1)}
+function makePoster(l){
+ const p=el('div','poster');p.setAttribute('aria-hidden','true');p.append(el('small','','GAME LAB / DLS'),el('strong','',l.id?'#'+l.id:'DLS'));return p
+}
+function planCover(card,poster,l){
+ if(!l.photo&&!l.pk&&!l.activePhoto)return;
+ async function run(){
+  async function show(src){
+   if(!src||!poster.isConnected)return false;
+   const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';
+   const ok=await new Promise(resolve=>{img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=src});
+   if(!ok||!poster.isConnected)return false;
+   const b=btn('',()=>openPhoto(l,src,b));b.className='cover';label(b,t('photo')+' · '+title(l));b.setAttribute('aria-haspopup','dialog');
+   const mark=el('span');mark.append(ic('zoom'));b.append(img,mark);poster.replaceWith(b);l.activePhoto=src;return true
+  }
+  const first=l.activePhoto||l.photo;
+  if(first&&await show(first))return;
+  if(!poster.isConnected||!l.pk)return;
+  const src=await getCover(l.pk);
+  if(src&&src!==first&&!await show(src)&&poster.isConnected){coverCache.delete(l.pk)}
+ }
+ if(observer){jobs.set(card,run);observer.observe(card)}else requestAnimationFrame(()=>{if(card.isConnected)run()})
+}
+
+/* Диалоги */
+const focusReturn=new Map();
+function openDialog(id,trigger){
+ const d=$(id);if(d.open)return;
+ focusReturn.set(d,trigger||document.activeElement);d.showModal();document.documentElement.classList.add('modal')
+}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+document.querySelectorAll('dialog').forEach(d=>{
+ const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+ let down=false;d.addEventListener('pointerdown',e=>{down=e.target===d&&outside(e)});
+ d.addEventListener('click',e=>{if(down&&e.target===d&&outside(e))d.close();down=false});
+ d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('modal');const n=focusReturn.get(d);if(n?.isConnected)n.focus({preventScroll:true});focusReturn.delete(d)})
+});
+let photo=null,zoom=0;const levels=[1,1.5,2,3];
+function resizePhoto(){
+ if(!$('viewer').open||!photo?.naturalWidth)return;
+ const p=$('pane'),r=p.getBoundingClientRect(),s=Math.min(r.width/photo.naturalWidth,r.height/photo.naturalHeight)*levels[zoom];
+ photo.style.width=Math.max(1,Math.floor(photo.naturalWidth*s))+'px';photo.style.height=Math.max(1,Math.floor(photo.naturalHeight*s))+'px';
+ p.scrollLeft=(p.scrollWidth-p.clientWidth)/2;p.scrollTop=(p.scrollHeight-p.clientHeight)/2;
+ $('minus').disabled=zoom===0;$('plus').disabled=zoom===levels.length-1
+}
+function openPhoto(l,src,trigger){
+ if(typeof $('viewer').showModal!=='function'){window.open(src,'_blank','noopener,noreferrer');return}
+ zoom=0;$('photoTitle').textContent=t('photo')+' · '+title(l);$('review').hidden=!l.post;
+ if(l.post)$('review').href=l.post;else $('review').removeAttribute('href');
+ $('photoError').hidden=true;$('plus').disabled=$('minus').disabled=true;
+ const img=new Image();img.alt=title(l);img.referrerPolicy='no-referrer';photo=img;$('stage').replaceChildren(img);
+ img.onload=()=>{if(photo===img)resizePhoto()};img.onerror=()=>{if(photo===img){img.hidden=true;$('photoError').hidden=false}};
+ openDialog('viewer',trigger);img.src=src
+}
+$('plus').onclick=()=>{if(zoom<levels.length-1){zoom++;resizePhoto()}};
+$('minus').onclick=()=>{if(zoom>0){zoom--;resizePhoto()}};
+$('viewer').addEventListener('close',()=>{photo=null;$('stage').replaceChildren();$('review').removeAttribute('href')});
+window.addEventListener('resize',resizePhoto);
+
+function bound(l){
+ const v=norm(l.r.bound).replace(/[🔒🔓\uFE0F]/gu,'').trim();
  if(/^(да|yes|true|1|привязан[ао]?|linked|bound)$/.test(v))return t('linked');
  if(/^(нет|no|false|0|не привязан[ао]?|отвязан[ао]?|unlinked|unbound)$/.test(v))return t('free');
- return raw;
+ return l.r.bound
 }
-function title(l){return l.id?t('lot')+' №'+l.id:l.r.title||t('lot')+' · '+(l.i+1)}
+function buyURL(l){const u=new URL('https://t.me/'+SELLER);u.searchParams.set('text',t('msg')+' '+title(l)+(l.price!==null?' · '+num(l.price)+' ₽':'')+(!l.id&&l.post?' '+l.post:''));return u.href}
+function compareToggle(l){
+ if(comparison.includes(l.i))comparison=comparison.filter(i=>i!==l.i);
+ else if(comparison.length<2)comparison.push(l.i);
+ else{drawCompare();openDialog('cmpDialog');return}
+ render();if($('cmpDialog').open)drawCompare()
+}
+function drawCompare(){
+ const body=$('cmpBody');body.replaceChildren(el('p','muted',t('cmpHint')));
+ const items=comparison.map(i=>lots.find(l=>l.i===i)).filter(Boolean);if(!items.length)return;
+ const table=el('table'),head=el('thead'),hr=el('tr');hr.append(el('th'));
+ items.forEach(l=>hr.append(el('th','',title(l))));head.append(hr);table.append(head);const tb=el('tbody');
+ const fields=[
+  [t('price'),l=>l.price===null?t('ask'):money(l.price)],[t('total'),l=>l.total===null?'—':power(l.total)],
+  ['VIP',l=>l.vip||'—'],[t('hero'),l=>l.hero===null?'—':power(l.hero)],[t('beast'),l=>l.beast===null?'—':power(l.beast)],
+  [t('transport'),l=>l.r.transport||'—'],[t('bound'),l=>bound(l)||'—'],[t('discount'),l=>num(l.discount)+'%']
+ ];
+ fields.forEach(([name,fn])=>{const tr=el('tr');tr.append(el('td','',name));items.forEach(l=>tr.append(el('td','',fn(l))));tb.append(tr)});
+ const tr=el('tr');tr.append(el('td'));items.forEach(l=>{const td=el('td');td.append(btn(t('remove'),()=>compareToggle(l)));tr.append(td)});tb.append(tr);table.append(tb);body.append(table)
+}
 
-const viewer=$('viewer'),pane=$('photoPane'),stage=$('photoStage'),photoReview=$('photoReview');
-const zoomLevels=[1,1.5,2,3];
-let zoomStep=0,currentPhoto=null,photoTrigger=null,photoReady=false;
-function setReviewURL(url){
- const href=safeURL(url);
- if(href){photoReview.href=href;photoReview.hidden=false}
- else{photoReview.hidden=true;photoReview.removeAttribute('href')}
+/* БАЗА ПОМОЩИ. Можно редактировать ответы; это не вызовы ИИ. */
+const FAQ=[
+ {k:'deal',re:/куп|покуп|buy|acquist|compr|购买|شراء|구매/,a:'Нажми «Купить» в карточке. Откроется личный чат с номером лота и ценой в рублях. Кнопка не списывает деньги.|Tap Buy to open a private chat with the lot and RUB price. No payment is taken.|Premi Acquista per aprire la chat con lotto e prezzo in RUB. Nessun addebito.|点击购买，将打开包含编号和卢布价格的私聊，不会自动扣款。|اضغط شراء لفتح محادثة برقم الحساب وسعره بالروبل. لا يتم الخصم تلقائياً.|구매를 누르면 번호와 루블 가격이 담긴 채팅이 열립니다. 자동 결제되지 않습니다.|Pulsa Comprar para abrir un chat con el número y precio en RUB. No se realiza ningún cargo.'},
+ {k:'guarantee',re:/гарант|безопас|guaran|garanz|garant|保障|ضمان|보증/,a:'До оплаты спроси у продавца срок гарантии, какие случаи она покрывает и что произойдёт при проблеме. Этот справочник не подтверждает гарантию конкретного лота. Не отправляй коды Telegram или банка.|Before paying, confirm the guarantee period, coverage and remedy with the seller. This guide cannot confirm coverage for a lot. Never share Telegram or bank codes.|Prima di pagare, verifica durata, copertura e rimedi con il venditore. Non condividere codici Telegram o bancari.|付款前请向卖方确认保障期限、范围和处理方式。不要分享银行或 Telegram 验证码。|قبل الدفع اسأل البائع عن مدة الضمان وتغطيته والحل عند حدوث مشكلة. لا تشارك رموز البنك أو تيليغرام.|결제 전에 보증 기간과 범위, 문제 발생 시 조치를 판매자에게 확인하세요. 은행이나 텔레그램 코드를 공유하지 마세요.|Antes de pagar, confirma la duración, cobertura y solución con el vendedor. No compartas códigos bancarios ni de Telegram.'},
+ {k:'currency',re:/курс|валют|доллар|евро|rate|currency|cambio|汇率|سعر الصرف|환율/,a:'Цена продавца указана в рублях. В панели курса можно выбрать фиксированный курс магазина или справочный курс ЦБ РФ. Итоговую сумму в другой валюте согласуй с продавцом.|Seller prices are in RUB. Select the shop or Bank of Russia reference rate. Confirm the final foreign-currency amount with the seller.|I prezzi sono in RUB. Scegli il cambio negozio o di riferimento e conferma il totale con il venditore.|卖方以卢布报价。可选择商店或央行参考汇率，最终外币金额请与卖方确认。|السعر بالروبل. اختر سعر المتجر أو سعر البنك المرجعي وأكد المبلغ النهائي مع البائع.|판매가는 루블입니다. 상점 환율 또는 참고 환율을 선택하고 최종 금액은 판매자에게 확인하세요.|El precio está en RUB. Elige el cambio de tienda o de referencia y confirma el importe final con el vendedor.'}
+];
+const chat=[];
+function chatLine(who,text){
+ chat.push({who,text});if(chat.length>30)chat.shift();
+ const n=el('p','bubble'+(who==='user'?' user':''),text);n.dir='auto';$('chatLog').append(n);
+ while($('chatLog').children.length>30)$('chatLog').firstElementChild.remove();
+ $('chatLog').scrollTop=$('chatLog').scrollHeight
 }
-function sizePhoto(center=false){
- if(!viewer.open||!photoReady||!currentPhoto)return;
- const w=currentPhoto.naturalWidth,h=currentPhoto.naturalHeight;
- if(!w||!h)return;
- const area=pane.getBoundingClientRect();
- const scale=Math.min(area.width/w,area.height/h)*zoomLevels[zoomStep];
- currentPhoto.style.width=Math.max(1,Math.floor(w*scale))+'px';
- currentPhoto.style.height=Math.max(1,Math.floor(h*scale))+'px';
- $('zoomOut').disabled=zoomStep===0;$('zoomIn').disabled=zoomStep===zoomLevels.length-1;
- if(center){
-   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
-   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
- }
+function ask(text,topic){
+ if(!text.trim())return;chatLine('user',text.trim());const f=topic||FAQ.find(f=>f.re.test(norm(text)));chatLine('shop',f?f.a.split('|')[li()]:t('unknown'));$('chatInput').value=''
 }
-function openPhoto(l,trigger){
- if(viewer.open)return;
- if(typeof viewer.showModal!=='function'){window.open(l.photo,'_blank','noopener,noreferrer');return}
- photoTrigger=trigger;zoomStep=0;photoReady=false;
- $('viewerTitle').textContent=t('cover')+' · '+title(l);
- setReviewURL(l.video);
- $('photoError').hidden=true;$('zoomIn').disabled=true;$('zoomOut').disabled=true;
- const img=el('img');img.id='photoFull';img.alt=$('viewerTitle').textContent;
- img.referrerPolicy='no-referrer';img.draggable=false;img.hidden=true;
- currentPhoto=img;stage.replaceChildren(img);
- img.onload=()=>{
-   if(currentPhoto!==img||!viewer.open)return;
-   photoReady=true;img.hidden=false;sizePhoto(true);
- };
- img.onerror=()=>{
-   if(currentPhoto!==img||!viewer.open)return;
-   img.hidden=true;$('photoError').textContent=t('photoFail');$('photoError').hidden=false;
- };
- document.documentElement.classList.add('photo-open');viewer.showModal();
- $('photoClose').focus({preventScroll:true});img.src=l.photo;
+function helpUI(){
+ $('faq').replaceChildren(...FAQ.map(f=>btn(t(f.k),()=>ask(t(f.k),f))));
+ $('chatInput').placeholder=t('question');label($('chatInput'),t('question'));label($('chatForm').querySelector('button'),t('question'));
+ $('contact').href='https://t.me/'+SELLER
 }
-$('zoomIn').onclick=()=>{if(photoReady&&zoomStep<zoomLevels.length-1){zoomStep++;sizePhoto(true)}};
-$('zoomOut').onclick=()=>{if(photoReady&&zoomStep>0){zoomStep--;sizePhoto(true)}};
-$('photoClose').onclick=()=>viewer.close();
-function outsideViewer(e){
- const r=viewer.getBoundingClientRect();
- return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
-}
-let startedOnBackdrop=false;
-viewer.addEventListener('pointerdown',e=>{startedOnBackdrop=e.target===viewer&&outsideViewer(e)});
-viewer.addEventListener('click',e=>{
- if(startedOnBackdrop&&e.target===viewer&&outsideViewer(e))viewer.close();
- startedOnBackdrop=false;
-});
-viewer.addEventListener('close',()=>{
- document.documentElement.classList.remove('photo-open');
- setReviewURL('');photoReady=false;currentPhoto=null;stage.replaceChildren();zoomStep=0;
- if(photoTrigger?.isConnected)photoTrigger.focus({preventScroll:true});photoTrigger=null;
-});
-window.addEventListener('resize',()=>sizePhoto(true));
+$('chatForm').onsubmit=e=>{e.preventDefault();ask($('chatInput').value)};
+$('support').onclick=()=>openDialog('helpDialog',$('support'));
+$('compare').onclick=()=>{drawCompare();openDialog('cmpDialog',$('compare'))};
 
 function card(l){
- const a=el('article',l.whale?'whale':''),head=el('div','head');
- if(l.photo){
-   const img=el('img','thumb');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-   const wrap=btn('',()=>openPhoto(l,wrap));wrap.className='thumb-link';
-   wrap.setAttribute('aria-haspopup','dialog');wrap.setAttribute('aria-controls','viewer');
-   label(wrap,t('openPhoto')+' · '+title(l));
-   const mark=el('span','thumb-mark');mark.setAttribute('aria-hidden','true');mark.append(icon('zoom'));
-   wrap.append(img,mark);head.append(wrap);img.onerror=()=>wrap.remove();img.src=l.photo;
- }
- const identity=el('div','identity');identity.append(el('h2','lot',title(l)));
- if(l.total!==null){
-   const p=parts(el('div','power'),'power',power(l.total));label(p,t('total')+': '+num(l.total));identity.append(p);
- }
- head.append(identity);
+ const a=el('article',l.whale?'whale':''),head=el('div','head'),poster=makePoster(l),id=el('div','identity');
+ head.append(poster);id.append(el('h2','lot',title(l)));
+ if(l.total!==null){const p=parts(el('div','power'),'power',power(l.total));label(p,t('total')+': '+num(l.total));id.append(p)}
+ head.append(id);
  const star=btn('',()=>{
-   if(!l.fid){window.alert(t('needId'));return}
-   if(favorites.has(l.fid))favorites.delete(l.fid);else favorites.add(l.fid);
-   save('favorites_v1',JSON.stringify([...favorites]));
-   if(onlyFav){render();($('grid').querySelector('.star')||$('favs')).focus({preventScroll:true})}
-   else{sync();tabs()}
+  if(!l.fid){alert(t('idNeeded'));return}if(favorites.has(l.fid))favorites.delete(l.fid);else favorites.add(l.fid);
+  save('favorites_v1',JSON.stringify([...favorites]));if(onlyFav)render();else{sync();nav()}
  });
- star.className='star';star.append(icon('star'));
- function sync(){
-   const active=!!l.fid&&favorites.has(l.fid);pressed(star,active);
-   label(star,(l.fid?t(active?'remove':'add'):t('needId'))+' · '+title(l));
- }
- sync();head.append(star);a.append(head);
- const tags=el('div','tags');
- if(l.whale)tags.append(parts(el('span','tag king'),'whale',t('whale')));
- if(l.vip)tags.append(badge(l.vip));
- if(l.top)tags.append(parts(el('span','tag good'),'star',t('top')));
- for(const ty of l.types)tags.append(parts(el('span','tag troop '+ty.id),ty.id,ty.names[li()]));
- a.append(tags);
- const stats=el('div','stats');
- for(const k of ['hero','beast'])if(l[k]!==null)stats.append(parts(el('span','stat'),k,t(k)+': '+power(l[k])));
- a.append(stats);
- const prices=el('div','prices');
- prices.append(parts(el('strong','price inline'),'price',l.price===null?t('ask'):money(l.price)));
+ star.className='star';star.append(ic('star'));
+ function sync(){const on=!!l.fid&&favorites.has(l.fid);pressed(star,on);label(star,t(on?'remove':'add')+' · '+t('fav')+' · '+title(l))}
+ sync();head.append(star);a.append(head);planCover(a,poster,l);
+ const tags=el('div','meta');if(l.whale)tags.append(parts(el('span','tag king'),'whale',t('whale')));
+ if(l.vip){const n=/^\d{1,2}$/.test(l.vip)?+l.vip:0,v=n<1||n>18?0:n===18?6:n>=16?5:n>=13?4:n>=10?3:n>=6?2:1;tags.append(parts(el('span','tag vip v'+v),v===6?'crown':'rank','VIP '+l.vip))}
+ if(l.top)tags.append(parts(el('span','tag good'),'star',t('best')));
+ l.types.forEach(ty=>tags.append(parts(el('span','tag troop '+ty.id),ty.id,ty.n[li()])));a.append(tags);
+ const stats=el('div','stats');for(const k of ['hero','beast'])if(l[k]!==null)stats.append(parts(el('span','inline'),k,t(k)+': '+power(l[k])));a.append(stats);
+ const prices=el('div','prices');prices.append(parts(el('strong','price'),'price',l.price===null?t('ask'):money(l.price)));
  if(l.discount>0)prices.append(el('del','',money(l.old)),el('span','off','−'+num(l.discount)+'%'));
- if(cur!=='rub'&&l.price!==null)prices.append(el('small','',num(l.price)+' ₽'));
- a.append(prices);
+ if(displayCurrency()!=='RUB'&&l.price!==null)prices.append(el('small','',num(l.price)+' ₽'));a.append(prices);
  const d=el('details');d.append(parts(el('summary'),'details',' '+t('details')));
- function line(k,glyph,v){if(v)d.append(parts(el('p'),glyph,t(k)+': '+v))}
- if(l.id&&l.r.title&&l.r.title!==title(l))line('name','details',l.r.title);
- line('heroes','hero',l.r.heroes);line('hero','hero',l.r.hero);line('beast','beast',l.r.beast);
- line('transport','transport',l.r.transport);line('skins','skins',l.r.skins);line('arena','arena',l.r.arena);
- line('binding','binding',binding(l.r.bound));line('extra','extra',l.r.extra);
+ function line(k,g,v){if(v)d.append(parts(el('p'),g,t(k)+': '+v))}
+ if(l.id&&l.r.title&&l.r.title!==title(l))d.append(el('p','',l.r.title));
+ line('heroes','hero',l.r.heroes);line('hero','hero',l.r.hero);line('beast','beast',l.r.beast);line('transport','transport',l.r.transport);
+ line('skins','details',l.r.skins);line('arena','rank',l.r.arena);line('bound','link',bound(l));line('extra','star',l.r.extra);
  if(l.r.desc){const p=el('p','',l.r.desc);p.dir='auto';d.append(p)}
- if(d.childElementCount>1){
-   d.open=expanded.has(l.i);
-   d.ontoggle=()=>{if(d.isConnected){if(d.open)expanded.add(l.i);else expanded.delete(l.i)}};
-   a.append(d);
- }
+ if(d.childElementCount>1){d.open=expanded.has(l.i);d.ontoggle=()=>{if(d.isConnected){if(d.open)expanded.add(l.i);else expanded.delete(l.i)}};a.append(d)}
  const actions=el('div','actions');
- if(l.video)actions.append(parts(link(l.video),'play',t('watch')));
- const u=new URL('https://t.me/'+BUY_LINK);
- u.searchParams.set('text',t('msg')+' '+title(l)+(l.price!==null?' · '+num(l.price)+' ₽':'')+(!l.id&&l.video?' '+l.video:''));
- const buy=parts(link(u.href,'btn buy'),'buy',t('buy'));buy.append(claws());actions.append(buy);a.append(actions);
- return a;
+ if(l.post)actions.append(parts(link(l.post),'play',t('watch')));
+ const buy=parts(link(buyURL(l),'btn buy'),'buy',t('buy'));buy.append(claws());
+ const cmp=btn('',()=>compareToggle(l));cmp.className='cmp';cmp.append(ic('compare'));pressed(cmp,comparison.includes(l.i));label(cmp,t('compare')+' · '+title(l));
+ actions.append(buy,cmp);a.append(actions);return a
 }
-
-function tabs(){
- parts($('all'),'grid',t('all'));pressed($('all'),!onlyFav);
- const count=lots.filter(l=>l.fid&&favorites.has(l.fid)).length;
- parts($('favs'),'star',t('fav')+' · '+num(count));pressed($('favs'),onlyFav);
+function nav(){
+ parts($('all'),'grid',t('all'));pressed($('all'),!onlyFav);parts($('fav'),'star',t('fav')+' · '+num(lots.filter(l=>favorites.has(l.fid)).length));pressed($('fav'),onlyFav);
+ parts($('compare'),'compare',t('compare')+' · '+num(comparison.length));parts($('support'),'chat',t('support'))
 }
-function readPrice(k){
- const s=digits($(k).value).trim().replace(/\s/g,'');
- if(!s)return null;if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))return NaN;
- const cents=Math.round(Number(s.replace(',','.'))*rates[cur]*100);
- return Number.isSafeInteger(cents)?cents/100:NaN;
-}
-function writePrices(){
- for(const [k,v] of [['min',minRub],['max',maxRub]]){
-   if(v===null)$(k).value='';else if(Number.isFinite(v))$(k).value=String(Math.round(v/rates[cur]*100)/100);
- }
-}
-function panelUI(){
- const count=selected.size+Number($('whale').checked)+Number($('top').checked)+
-   Number(minRub!==null||maxRub!==null)+Number(+$('hero').value>0)+Number(+$('beast').value>0)+Number($('vip').value!=='');
- parts($('toggle'),'filter',t('filters')+(count?' · '+num(count):''));
- $('toggle').setAttribute('aria-expanded',String(!$('panel').hidden));
- for(const k of ['hero','beast']){
-   const s=+$(k).value?power(+$(k).value):t('any');$(k+'Out').textContent=s;$(k).setAttribute('aria-valuetext',s);
- }
+function readPrice(k){const s=digits($(k).value).replace(/\s/g,'');if(!s)return null;if(!/^\d+(?:[.,]\d{1,2})?$/.test(s))return NaN;const n=Math.round(+s.replace(',','.')*rate(displayCurrency())*100);return Number.isSafeInteger(n)?n/100:NaN}
+function writePrices(){for(const [k,v] of [['min',minRub],['max',maxRub]])if(v===null)$(k).value='';else if(Number.isFinite(v))$(k).value=String(Math.round(v/rate(displayCurrency())*100)/100)}
+function panel(){
+ const n=typesOn.size+Number($('whale').checked)+Number($('top').checked)+Number(minRub!==null||maxRub!==null)+Number(+$('hero').value>0)+Number(+$('beast').value>0)+Number($('vip').value!=='');
+ parts($('toggle'),'filter',t('filters')+(n?' · '+num(n):''));$('toggle').setAttribute('aria-expanded',String(!$('filters').hidden));
+ for(const k of ['hero','beast']){const s=+$(k).value?power(+$(k).value):t('any');$(k+'Out').textContent=s;$(k).setAttribute('aria-valuetext',s)}
 }
 function typeUI(){
- const box=document.createDocumentFragment();
- for(const ty of TYPES){
-   const b=btn('',()=>{
-     if(selected.has(ty.id))selected.delete(ty.id);else selected.add(ty.id);
-     pressed(b,selected.has(ty.id));limit=PAGE_SIZE;render();
-   });
-   b.className='troop '+ty.id;parts(b,ty.id,ty.names[li()]);pressed(b,selected.has(ty.id));box.append(b);
- }
- $('types').replaceChildren(box);
+ $('types').replaceChildren(...TYPES.map(ty=>{
+  const b=btn('',()=>{if(typesOn.has(ty.id))typesOn.delete(ty.id);else typesOn.add(ty.id);pressed(b,typesOn.has(ty.id));limit=PAGE;render()});
+  b.className='troop '+ty.id;parts(b,ty.id,ty.n[li()]);pressed(b,typesOn.has(ty.id));return b
+ }))
 }
-function message(text,fn,caption){
- const box=el('div','message');box.append(el('p','',text));if(fn)box.append(btn(caption,fn));$('grid').replaceChildren(box);
-}
-function compareNumbers(a,b,descending){
- if(a===b)return 0;
- if(a===null)return 1;
- if(b===null)return -1;
- return descending?b-a:a-b;
-}
-function compareLots(a,b){
- let cmp=0;
- switch(sortMode){
-   case 'power':cmp=compareNumbers(a.total,b.total,true);break;
-   case 'cheap':cmp=compareNumbers(a.price,b.price,false);break;
-   case 'exp':cmp=compareNumbers(a.price,b.price,true);break;
-   default:cmp=b.discount-a.discount;
- }
- return cmp||a.i-b.i;
-}
+function notice(s,action,caption){const b=el('div','notice');b.append(el('p','',s));if(action)b.append(btn(caption,action));$('grid').replaceChildren(b)}
+function cmpNum(a,b,desc){return a===b?0:a===null?1:b===null?-1:desc?b-a:a-b}
 function render(){
- panelUI();tabs();$('status').textContent='';$('more').hidden=true;
+ observer?.disconnect();nav();panel();$('more').hidden=true;$('status').textContent='';
  if(phase==='loading'){$('grid').replaceChildren();$('status').textContent=t('loading');return}
- if(phase!=='ready'){message(t(phase),load,t('retry'));return}
- const vip=$('vip').value?Number($('vip').value):null;
- if(Number.isNaN(minRub)||Number.isNaN(maxRub)||(minRub!==null&&maxRub!==null&&minRub>maxRub)||!$('vip').validity.valid){
-   message(t('invalid'),reset,t('reset'));return;
- }
- const q=norm($('q').value),words=q.split(' ').filter(Boolean);
- const exact=q.match(/^(?:(?:лот|lotto|lot|cuenta|账号|계정|حساب)\s*)?(?:no|#)?\s*(\d+)$/i);
- const source=onlyFav?lots.filter(l=>l.fid&&favorites.has(l.fid)):lots;
- const whale=$('whale').checked,top=$('top').checked,hero=+$('hero').value,beast=+$('beast').value;
- const list=source.filter(l=>{
-   if(exact){if(!l.id||l.id.replace(/^0+(?=\d)/,'')!==exact[1].replace(/^0+(?=\d)/,''))return false}
-   else if(!words.every(w=>l.search.includes(w)))return false;
-   if((whale&&!l.whale)||(top&&!l.top))return false;
-   if(minRub!==null&&(l.price===null||l.price<minRub))return false;
-   if(maxRub!==null&&(l.price===null||l.price>maxRub))return false;
-   if(vip!==null&&(!/^\d+$/.test(l.vip)||Number(l.vip)<vip))return false;
-   if(hero>0&&(l.hero===null||l.hero<hero))return false;
-   if(beast>0&&(l.beast===null||l.beast<beast))return false;
-   for(const ty of selected)if(!l.types.some(x=>x.id===ty))return false;
-   return true;
+ if(phase!=='ready'){notice(t('fail'),load,t('retry'));return}
+ if(Number.isNaN(minRub)||Number.isNaN(maxRub)||(minRub!==null&&maxRub!==null&&minRub>maxRub)||!$('vip').validity.valid){notice(t('invalid'),reset,t('reset'));return}
+ const q=norm($('q').value),words=q.split(' ').filter(Boolean),id=q.match(/^(?:(?:лот|lotto|lot|cuenta|账号|계정|حساب)\s*)?(?:no|#)?\s*(\d+)$/i);
+ const list=lots.filter(l=>{
+  if(onlyFav&&!favorites.has(l.fid))return false;
+  if(id){if(!l.id||l.id.replace(/^0+(?=\d)/,'')!==id[1].replace(/^0+(?=\d)/,''))return false}else if(!words.every(w=>l.search.includes(w)))return false;
+  if(($('whale').checked&&!l.whale)||($('top').checked&&!l.top))return false;
+  if(minRub!==null&&(l.price===null||l.price<minRub)||maxRub!==null&&(l.price===null||l.price>maxRub))return false;
+  if($('vip').value&&(!/^\d+$/.test(l.vip)||+l.vip<+$('vip').value))return false;
+  for(const k of ['hero','beast'])if(+$(k).value>0&&(l[k]===null||l[k]<+$(k).value))return false;
+  for(const ty of typesOn)if(!l.types.some(x=>x.id===ty))return false;
+  return true
  });
- list.sort(compareLots);
+ list.sort((a,b)=>(sort==='powerSort'?cmpNum(a.total,b.total,true):sort==='cheap'?cmpNum(a.price,b.price,false):sort==='exp'?cmpNum(a.price,b.price,true):b.discount-a.discount)||a.i-b.i);
  $('status').textContent=t('found')+': '+num(list.length);
- if(!source.length){
-   if(onlyFav)message(t('noFav'),()=>{onlyFav=false;render()},t('all'));else message(t('empty'));return;
- }
- if(!list.length){message(t('noMatch'),reset,t('reset'));return}
- const frag=document.createDocumentFragment();for(const l of list.slice(0,limit))frag.append(card(l));
- $('grid').replaceChildren(frag);$('more').hidden=list.length<=limit;
-}
-function chrome(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('language').value=lang;$('currency').value=cur;
- document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t(n.dataset.t)});
- label($('collapse'),t('collapse'));label($('back'),t('back'));label($('currency'),t('currency'));
- label($('photoClose'),t('closePhoto'));label($('zoomIn'),t('zoomIn'));label($('zoomOut'),t('zoomOut'));
- $('q').placeholder=t('search');label($('q'),t('search'));label($('sort'),t('sort'));
- $('priceLabel').textContent=t('price')+' · '+sym();
- for(const [id,k] of [['min','from'],['max','to']]){
-   $(id).placeholder=t(k);label($(id),t('price')+' · '+t(k)+' · '+sym());
- }
- $('sort').replaceChildren();
- for(const [v,k] of [['disc','discountSort'],['power','powerSort'],['cheap','cheap'],['exp','expensive']])
-   $('sort').add(new Option(t(k),v));
- $('sort').value=sortMode;typeUI();render();
+ if(!list.length){notice(t('empty'),onlyFav?()=>{onlyFav=false;reset()}:reset,onlyFav?t('all'):t('reset'));return}
+ $('grid').replaceChildren(...list.slice(0,limit).map(card));$('more').hidden=list.length<=limit
 }
 function reset(){
- for(const k of ['q','min','max','vip'])$(k).value='';
- for(const k of ['hero','beast'])$(k).value=0;
- $('whale').checked=false;$('top').checked=false;sortMode=DEFAULT_SORT;$('sort').value=sortMode;
- minRub=maxRub=null;selected.clear();limit=PAGE_SIZE;typeUI();render();
+ for(const k of ['q','min','max','vip'])$(k).value='';for(const k of ['hero','beast'])$(k).value=0;
+ $('whale').checked=$('top').checked=false;minRub=maxRub=null;typesOn.clear();sort='discount';$('sort').value=sort;limit=PAGE;typeUI();render()
+}
+function chrome(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').value=lang;
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+ $('heroText').textContent=t('slogan');$('q').placeholder=t('search');label($('q'),t('search'));
+ $('min').placeholder=t('from');$('max').placeholder=t('to');label($('back'),t('back'));label($('collapse'),t('collapse'));label($('plus'),t('zoomIn'));label($('minus'),t('zoomOut'));
+ document.querySelectorAll('[data-close]').forEach(b=>label(b,t('close')));
+ $('sort').replaceChildren(...['discount','powerSort','cheap','exp'].map(k=>new Option(t(k),k)));$('sort').value=sort;
+ $('fxMode').replaceChildren(...['shop','cb'].map(k=>new Option(t(k),k)));
+ helpUI();fxUI();typeUI();render()
 }
 async function load(){
- phase='loading';render();
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
- try{
-   const res=await fetch(SHEET_URL,{signal:controller.signal,cache:'no-store',credentials:'omit'});
-   if(!res.ok)throw Error('HTTP');lots=build(await res.text());phase='ready';
- }catch(e){phase=e.message==='SCHEMA'?'schema':'fail'}
- finally{clearTimeout(timer);render()}
+ phase='loading';render();const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch(SHEET,{signal:ctl.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw Error();lots=build(await r.text());comparison=[];phase='ready'}
+ catch{phase='fail'}finally{clearTimeout(timer);render()}
 }
-function setPanel(open){$('panel').hidden=!open;save('open',open?'1':'0');panelUI()}
-function closePanel(){
- setPanel(false);$('toggle').focus({preventScroll:true});$('tools').scrollIntoView({block:'nearest'});
+function changeFX(){
+ fxUI();writePrices();render();if(fxMode==='cb')getFX()
 }
-$('back').onclick=()=>{
- setPanel(true);$('toggle').focus({preventScroll:true});
- $('tools').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('cur').onchange=()=>{
+ cur=$('cur').value;save('cur',cur.toLowerCase());
+ if(cur==='EUR'&&fxMode==='shop'&&!fxGood(SHOP_EUR)){fxMode='cb';save('fx_mode',fxMode)}
+ changeFX()
 };
-function updateBack(){$('back').hidden=$('tools').getBoundingClientRect().bottom>=0}
-if('IntersectionObserver' in window)new IntersectionObserver(updateBack).observe($('tools'));
-else{window.addEventListener('scroll',updateBack,{passive:true});window.addEventListener('resize',updateBack)}
-$('language').onchange=()=>{lang=$('language').value;save('lang',lang);chrome()};
-$('currency').onchange=()=>{cur=$('currency').value;save('cur',cur);writePrices();chrome()};
-$('all').onclick=()=>{onlyFav=false;limit=PAGE_SIZE;render()};
-$('favs').onclick=()=>{onlyFav=true;limit=PAGE_SIZE;render()};
-$('toggle').onclick=()=>setPanel($('panel').hidden);
-$('collapse').onclick=closePanel;
-$('panel').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closePanel()}};
-$('reset').onclick=reset;$('more').onclick=()=>{limit+=PAGE_SIZE;render()};
+$('fxMode').onchange=()=>{
+ fxMode=$('fxMode').value;save('fx_mode',fxMode);
+ if(fxMode==='shop'&&cur==='EUR'&&!fxGood(SHOP_EUR)){cur='RUB';save('cur','rub')}
+ changeFX()
+};
+$('fxRefresh').onclick=()=>{fxMode='cb';save('fx_mode',fxMode);fxUI();writePrices();render();getFX(true)};
+$('lang').onchange=()=>{lang=$('lang').value;save('lang',lang);chrome()};
+$('all').onclick=()=>{onlyFav=false;limit=PAGE;render()};$('fav').onclick=()=>{onlyFav=true;limit=PAGE;render()};
+function setPanel(open){$('filters').hidden=!open;save('open',open?'1':'0');panel()}
+$('toggle').onclick=()=>setPanel($('filters').hidden);
+$('collapse').onclick=()=>{setPanel(false);$('toggle').focus({preventScroll:true});$('tools').scrollIntoView({block:'nearest'})};
+$('filters').onkeydown=e=>{if(e.key==='Escape')$('collapse').click()};
+$('back').onclick=()=>{setPanel(true);$('toggle').focus({preventScroll:true});$('tools').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+function backUI(){$('back').hidden=$('tools').getBoundingClientRect().bottom>=0}
+if('IntersectionObserver' in window)new IntersectionObserver(backUI).observe($('tools'));else window.addEventListener('scroll',backUI,{passive:true});
+$('reset').onclick=reset;$('more').onclick=()=>{limit+=PAGE;render()};
 for(const k of ['q','min','max','vip','hero','beast','whale','top','sort']){
  $(k).addEventListener(['whale','top','sort'].includes(k)?'change':'input',()=>{
-   if(k==='sort')sortMode=$('sort').value;
-   if(k==='min')minRub=readPrice(k);if(k==='max')maxRub=readPrice(k);limit=PAGE_SIZE;render();
- });
+  if(k==='sort')sort=$('sort').value;if(k==='min')minRub=readPrice(k);if(k==='max')maxRub=readPrice(k);limit=PAGE;render()
+ })
 }
-$('haptics').checked=read('haptics')!=='0';
-$('haptics').onchange=()=>{save('haptics',$('haptics').checked?'1':'0');if($('haptics').checked)haptic()};
+$('haptics').checked=read('haptics')!=='0';$('haptics').onchange=()=>save('haptics',$('haptics').checked?'1':'0');
 document.addEventListener('click',e=>{
- if(!e.isTrusted||!(e.target instanceof Element))return;
- const node=e.target.closest('button,a.btn,summary');if(!node)return;
- haptic();
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&typeof node.animate==='function'){
-   node.animate([{filter:'brightness(1.28)'},{filter:'brightness(1)'}],{duration:160,easing:'ease-out'});
- }
+ if(!e.isTrusted||!(e.target instanceof Element)||!e.target.closest('button,a.btn,summary')||!$('haptics').checked)return;
+ try{const a=window.Telegram?.WebApp;if(['android','android_x','ios'].includes(a?.platform)&&a.isVersionAtLeast?.('6.1'))a.HapticFeedback?.selectionChanged();else if(matchMedia('(pointer:coarse)').matches)navigator.vibrate?.(10)}catch{}
 },true);
-for(const k of ['sort','language','currency','whale','top','hero','beast'])$(k).addEventListener('change',haptic);
-window.addEventListener('storage',e=>{
- if(e.key==='dl_favorites_v1'||e.key===null){favorites=readFavs();render()}
-});
-const channel=safeURL(CHANNEL_URL);
-if(channel){$('channel').href=channel;$('channel').hidden=false}
-$('panel').hidden=read('open')!=='1';
+window.addEventListener('storage',e=>{if(e.key==='dl_favorites_v1'||e.key===null){favorites=readFavorites();render()}});
+$('filters').hidden=read('open')!=='1';
+if(cur==='EUR'&&!fxGood(SHOP_EUR))fxMode='cb';
 window.addEventListener('DOMContentLoaded',()=>{try{window.Telegram?.WebApp?.ready()}catch{}});
-chrome();load();
+chrome();load();if(fxMode==='cb')getFX();
 </script>
 </body>
 </html>
