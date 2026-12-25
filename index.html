@@ -542,8 +542,6 @@ function tsv(text){
  }
  if(quoted)throw Error('TSV');end();return rows;
 }
-
-/* Единицы из ячейки приоритетнее единиц из заголовка. */
 const UNIT_SCALE={
  'млрд':1e9,'b':1e9,'bn':1e9,'млн':1e6,'кк':1e6,'kk':1e6,'м':1e6,'m':1e6,
  'тыс':1e3,'к':1e3,'k':1e3
@@ -577,6 +575,17 @@ function sold(v){
  const s=norm(v);
  return !/(не\s+продан|not\s+sold)/.test(s)&&/(?:^|[^а-яa-z])(?:продан[аоы]?|sold|vendut[oa])(?:$|[^а-яa-z])/.test(s);
 }
+
+/* Пометка в описании. Проверяем строки отдельно, чтобы обычная фраза
+   вроде «такой герой был продан отдельно» не скрыла весь аккаунт.
+   Примеры пометок: продан, ✅ ПРОДАН, Аккаунт продан, Статус: продан. */
+function soldInDescription(value){
+ return String(value??'').split(/\r\n?|\n/).some(line=>{
+   const words=norm(line).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   return /^(?:(?:статус|статус продажи) )?(?:(?:аккаунт|лот) )?продан$/.test(words);
+ });
+}
+
 function totalColumns(headers){
  const result=[];
  const units=['','млн','кк','m','млрд','b','тыс','k'];
@@ -608,7 +617,12 @@ function build(text){
    const r={};
    for(const k of Object.keys(COLS))r[k]=ix[k].map(j=>(row[j]||'').trim()).find(present)||'';
    if(!r.no&&!r.title&&!r.price)continue;
+
+   /* Исключаем строку из общего источника данных — до поиска,
+      сортировки, подсчёта избранного и создания карточек. */
+   if(ix.desc.some(j=>soldInDescription(row[j])))continue;
    if([r.status,r.sold,r.title,r.no].some(sold)||yes(r.sold)||/^(бронь|в брони|reserved|prenotato)$/.test(norm(r.status)))continue;
+
    const id=lotNumber(r.no)||lotNumber(r.title),video=safeURL(r.video);
    const candidates=[id,video?'url:'+video:'',r.title?'title:'+norm(r.title):''].filter(Boolean);
    for(const c of candidates)counts.set(c,(counts.get(c)||0)+1);
@@ -823,8 +837,6 @@ function typeUI(){
 function message(text,fn,caption){
  const box=el('div','message');box.append(el('p','',text));if(fn)box.append(btn(caption,fn));$('grid').replaceChildren(box);
 }
-
-/* Неизвестное значение всегда внизу, в том числе при сортировке по убыванию. */
 function compareNumbers(a,b,descending){
  if(a===b)return 0;
  if(a===null)return 1;
