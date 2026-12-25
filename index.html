@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   outline:2px solid #ffdf99;outline-offset:3px;
 }
 button[aria-pressed=true]{background:#38352a;color:#ffe1a7;border-color:#ac945e}
-button:active,a.btn:active,a.thumb-link:active,select:active,summary:active,
+button:active,a.btn:active,select:active,summary:active,
 .checks label:active,.filterfoot label:active{filter:brightness(1.3)}
 button:active,a.btn:active{box-shadow:inset 0 2px 6px #0005}
 @media(prefers-reduced-motion:no-preference){
@@ -123,12 +123,26 @@ input[type=checkbox],input[type=range]{accent-color:var(--gold)}
 article{min-width:0;padding:9px 10px}
 article.whale{border-color:#ba9851;border-inline-start:4px solid #edbd5a;background:linear-gradient(115deg,#393325fa,#222b24f7 70%)}
 .head{display:flex;align-items:center;gap:7px}
-.thumb-link{display:block;flex:none}
-.thumb{display:block;width:64px;height:48px;border-radius:6px;object-fit:cover;border:1px solid #606b59}
+.thumb-link{
+  position:relative;display:block;flex:none;padding:0;min-height:0;border:0;
+  border-radius:8px;background:transparent;cursor:zoom-in;
+}
+.thumb{display:block;width:96px;height:72px;border-radius:8px;object-fit:cover;border:1px solid #69755e}
+.thumb-mark{
+  position:absolute;bottom:3px;inset-inline-end:3px;display:grid;place-items:center;
+  width:19px;height:19px;border-radius:5px;background:#101611d9;color:#ffe4ae;
+  pointer-events:none;
+}
+.thumb-mark .ico{width:13px;height:13px}
 .identity{min-width:0;flex:1}
 .lot{margin:0;font-size:15px;font-weight:780;line-height:1.2;overflow-wrap:anywhere}
-.power{font-size:12px;color:#dce2cf;gap:3px;margin-top:2px}
-.power .ico{color:var(--gold);width:14px;height:14px;flex-basis:14px}
+.head .power{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:4px;
+  padding:3px 7px;border:1px solid #677052;border-radius:6px;background:#192119;
+  color:#f6f5dc;font-size:clamp(19px,4.8vw,23px);font-weight:850;
+  line-height:1.1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+}
+.head .power .ico{width:17px;height:17px;flex-basis:17px;color:#ffd37b;fill:currentColor}
 .star{width:40px;min-height:40px;flex:none;padding:0;color:#f0d39b}
 .star .ico{width:20px;height:20px;flex-basis:20px}
 .star[aria-pressed=true]{background:#f3c76d;color:#32260e}
@@ -179,13 +193,42 @@ footer a{font-size:13px}
   border-radius:12px 4px 12px 4px;box-shadow:0 4px 18px #0007;
 }
 #back .ico{width:25px;height:25px;flex-basis:25px}
+
+/* Просмотр фото. Увеличение и прокрутка не меняют положение каталога. */
+html.photo-open,html.photo-open body{overflow:hidden;overscroll-behavior:none}
+#viewer{
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;
+  border:1px solid #726d51;border-radius:12px;color:var(--ink);background:#111813;
+  width:min(1040px,94vw);max-width:94vw;
+  height:min(800px,86vh);height:min(800px,86dvh);max-height:none;
+  box-shadow:0 15px 70px #0008;overflow:hidden;
+}
+#viewer:not([open]){display:none}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:#070c08e8}
+.viewer-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--edge)}
+#viewerTitle{flex:1;min-width:0;margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-bar button{width:42px;height:42px;padding:0;flex:none;font-size:22px}
+.viewer-bar button:disabled{opacity:.4;cursor:default}
+#photoPane{
+  flex:1;min-height:0;min-width:0;overflow:auto;direction:ltr;
+  background:#090e0b;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+#photoPane:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+#photoStage{display:grid;place-items:center;min-width:100%;min-height:100%;width:max-content;height:max-content}
+#photoFull{display:block;max-width:none;max-height:none;object-fit:contain}
+#photoError{text-align:center;margin:8px;color:var(--muted);font-size:13px}
 @media(max-width:540px){
   .bar{grid-template-columns:minmax(0,1fr) auto}
   .search{grid-column:1/-1}
   .sortbox select{width:100%;max-width:none}
   .ranges{grid-template-columns:1fr}
 }
-@media(max-width:350px){main{padding-inline:8px}.thumb{width:48px;height:40px}.settings select{padding-inline:4px}}
+@media(max-width:380px){
+  .thumb{width:80px;height:60px}
+  .head .power{font-size:19px;padding:3px 5px}
+}
+@media(max-width:350px){main{padding-inline:8px}.settings select{padding-inline:4px}}
 </style>
 </head>
 <body>
@@ -260,15 +303,28 @@ footer a{font-size:13px}
 </main>
 <button id="back" type="button" aria-controls="panel" hidden><span data-icon="back"></span></button>
 
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer-bar">
+    <h2 id="viewerTitle"></h2>
+    <button id="zoomOut" type="button">−</button>
+    <button id="zoomIn" type="button">+</button>
+    <button id="photoClose" type="button" autofocus>×</button>
+  </div>
+  <div id="photoPane" tabindex="0">
+    <div id="photoStage"></div>
+  </div>
+  <p id="photoError" role="status" hidden></p>
+</dialog>
+
 <script>
 'use strict';
 
 /* НАСТРОЙКИ */
 const SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSSG7Q5eSX78C4Zr7EGhLeLDWqp_3R3u69zwjEKU35NgqNz-RiOeuFxGb--dSdbiIAayXtaUuUEHszp/pub?output=tsv';
 const BUY_LINK='MrFreeman_DLS';
-const RATE=84;           // Рублей за 1 доллар
-const EUR_RATE=null;     // Поставь свой числовой курс за 1 евро, чтобы включить EUR
-const CHANNEL_URL='';    // Необязательно: ссылка на канал. Пусто — кнопки нет
+const RATE=84;
+const EUR_RATE=null;
+const CHANNEL_URL='';
 const PAGE_SIZE=36;
 
 const $=id=>document.getElementById(id);
@@ -288,7 +344,6 @@ let cur=Object.prototype.hasOwnProperty.call(rates,read('cur'))?read('cur'):'rub
 let lots=[],phase='loading',onlyFav=false,limit=PAGE_SIZE,minRub=null,maxRub=null;
 const selected=new Set(),expanded=new Set();
 
-/* Переводы: русский, английский, итальянский, китайский, арабский, корейский, испанский. */
 const T={
  all:'Все лоты|All lots|Tutti i lotti|全部账号|كل الحسابات|전체 계정|Todas las cuentas',
  fav:'Избранное|Favorites|Preferiti|收藏|المفضلة|즐겨찾기|Favoritos',
@@ -306,8 +361,7 @@ const T={
  whales:'Только киты|Whales only|Solo whale|仅巨鲸账号|حسابات الحيتان فقط|고래 계정만|Solo ballenas',
  tops:'Топ цена/качество|Top value|Qualità/prezzo|高性价比|أفضل قيمة|가성비 추천|Mejor calidad-precio',
  price:'Цена|Price|Prezzo|价格|السعر|가격|Precio',
- from:'От|Min|Da|最低|من|최소|Desde',
- to:'До|Max|A|最高|إلى|최대|Hasta',
+ from:'От|Min|Da|最低|من|최소|Desde',to:'До|Max|A|最高|إلى|최대|Hasta',
  vipMin:'VIP от|Min VIP|VIP min.|最低 VIP|أدنى VIP|최소 VIP|VIP mín.',
  heroMin:'Мощь героя от|Min hero power|Potenza minima eroe|最低英雄战力|أدنى قوة للبطل|최소 영웅 전투력|Poder mín. del héroe',
  beastMin:'Мощь зверя от|Min beast power|Potenza minima bestia|最低野兽战力|أدنى قوة للوحش|최소 야수 전투력|Poder mín. de la bestia',
@@ -338,6 +392,11 @@ const T={
  watch:'Обзор|View post|Vedi annuncio|查看介绍|عرض الإعلان|게시물 보기|Ver anuncio',
  buy:'Купить|Buy|Acquista|购买|شراء|구매|Comprar',
  cover:'Обложка|Cover|Copertina|封面|الغلاف|표지|Portada',
+ openPhoto:'Открыть фото|Open photo|Apri foto|查看图片|عرض الصورة|사진 보기|Abrir foto',
+ closePhoto:'Закрыть фото|Close photo|Chiudi foto|关闭图片|إغلاق الصورة|사진 닫기|Cerrar foto',
+ zoomIn:'Увеличить|Zoom in|Ingrandisci|放大|تكبير|확대|Ampliar',
+ zoomOut:'Уменьшить|Zoom out|Riduci|缩小|تصغير|축소|Reducir',
+ photoFail:'Не удалось загрузить фото.|Could not load the photo.|Impossibile caricare la foto.|无法加载图片。|تعذّر تحميل الصورة.|사진을 불러올 수 없습니다.|No se pudo cargar la foto.',
  msg:'Здравствуйте! Интересует|Hello! I am interested in|Ciao! Mi interessa|您好！我想了解|مرحباً! أنا مهتم بهذا الحساب:|안녕하세요! 이 계정에 관심이 있습니다:|¡Hola! Me interesa',
  more:'Показать ещё|Show more|Mostra altri|加载更多|عرض المزيد|더 보기|Ver más',
  found:'Найдено|Found|Trovati|找到|النتائج|검색 결과|Resultados',
@@ -373,7 +432,6 @@ function power(n){
   return n>=1e9?num(n/1e9)+' '+t('billion'):n>=1e6?num(n/1e6)+' '+t('million'):num(n);
 }
 
-/* Векторные значки встроены в HTML, никаких библиотек и шрифтов иконок. */
 const PATH={
  inf:'m4 3 4 1.5 10.2 11.7-2.8 2.5L5 7 4 3Zm10 15.7 4.8-4.6m-2 3.7 3.5 3.4',
  rider:'M8.5 17a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0Zm13.5 0a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 0 1 6.4 0ZM5.3 17l4-6h4l2.4 3.5M19 17 15.5 6H12m-2.7 5 3.3 6H5.3',
@@ -401,6 +459,7 @@ const PATH={
  reset:'M4 10a8 8 0 1 1 1.4 7M4 5v5h5',
  back:'M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-4 5-5 5 5m-5-4v10',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ zoom:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.5 4.5L21 21M7 10h6m-3-3v6',
  sort:'M4 6h16M4 12h11m-11 6h6',
  chat:'M3 4h18v13H9l-6 4V4Zm5 5h9m-9 4h6',
  send:'m3 10 18-7-5 18-5-7-8-4Zm8 4L21 3',
@@ -431,8 +490,6 @@ function claws(){
   return s;
 }
 
-/* Только эти пять категорий появляются в интерфейсе.
-   «Стрелок» из старой таблицы относится к лучникам; «Ралли» не подменяется осадой. */
 const TYPES=[
  ['inf','ПЕХОТА|Infantry|Fanteria|步兵|مشاة|보병|Infantería',/пех|инф|infantry|infanter|fanteria|步兵|مشاة|보병/],
  ['rider','РАЙДЕРЫ|Riders|Rider|骑兵|فرسان|기병|Jinetes',/райд|rider|кав|骑兵|فرسان|기병|jinet/],
@@ -572,12 +629,81 @@ function binding(raw){
  return raw;
 }
 function title(l){return l.id?t('lot')+' №'+l.id:l.r.title||t('lot')+' · '+(l.i+1)}
+
+/* Открывается только фото. Кнопка «Обзор» остаётся отдельной ссылкой. */
+const viewer=$('viewer'),pane=$('photoPane'),stage=$('photoStage');
+const zoomLevels=[1,1.5,2,3];
+let zoomStep=0,currentPhoto=null,photoTrigger=null,photoReady=false;
+function sizePhoto(center=false){
+ if(!viewer.open||!photoReady||!currentPhoto)return;
+ const w=currentPhoto.naturalWidth,h=currentPhoto.naturalHeight;
+ if(!w||!h)return;
+ const area=pane.getBoundingClientRect();
+ const fit=Math.min(area.width/w,area.height/h);
+ const scale=fit*zoomLevels[zoomStep];
+ currentPhoto.style.width=Math.max(1,Math.floor(w*scale))+'px';
+ currentPhoto.style.height=Math.max(1,Math.floor(h*scale))+'px';
+ $('zoomOut').disabled=zoomStep===0;
+ $('zoomIn').disabled=zoomStep===zoomLevels.length-1;
+ if(center){
+   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
+   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2;
+ }
+}
+function openPhoto(l,trigger){
+ if(viewer.open)return;
+ if(typeof viewer.showModal!=='function'){
+   window.open(l.photo,'_blank','noopener,noreferrer');return;
+ }
+ photoTrigger=trigger;zoomStep=0;photoReady=false;
+ $('viewerTitle').textContent=t('cover')+' · '+title(l);
+ $('photoError').hidden=true;
+ $('zoomIn').disabled=true;$('zoomOut').disabled=true;
+ const img=el('img');img.id='photoFull';img.alt=$('viewerTitle').textContent;
+ img.referrerPolicy='no-referrer';img.draggable=false;img.hidden=true;
+ currentPhoto=img;stage.replaceChildren(img);
+ img.onload=()=>{
+   if(currentPhoto!==img||!viewer.open)return;
+   photoReady=true;img.hidden=false;sizePhoto(true);
+ };
+ img.onerror=()=>{
+   if(currentPhoto!==img||!viewer.open)return;
+   img.hidden=true;$('photoError').textContent=t('photoFail');$('photoError').hidden=false;
+ };
+ document.documentElement.classList.add('photo-open');viewer.showModal();
+ $('photoClose').focus({preventScroll:true});
+ img.src=l.photo;
+}
+$('zoomIn').onclick=()=>{if(photoReady&&zoomStep<zoomLevels.length-1){zoomStep++;sizePhoto(true)}};
+$('zoomOut').onclick=()=>{if(photoReady&&zoomStep>0){zoomStep--;sizePhoto(true)}};
+$('photoClose').onclick=()=>viewer.close();
+function outsideViewer(e){
+ const r=viewer.getBoundingClientRect();
+ return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+}
+let startedOnBackdrop=false;
+viewer.addEventListener('pointerdown',e=>{startedOnBackdrop=e.target===viewer&&outsideViewer(e)});
+viewer.addEventListener('click',e=>{
+ if(startedOnBackdrop&&e.target===viewer&&outsideViewer(e))viewer.close();
+ startedOnBackdrop=false;
+});
+viewer.addEventListener('close',()=>{
+ document.documentElement.classList.remove('photo-open');
+ photoReady=false;currentPhoto=null;stage.replaceChildren();zoomStep=0;
+ if(photoTrigger?.isConnected)photoTrigger.focus({preventScroll:true});
+ photoTrigger=null;
+});
+window.addEventListener('resize',()=>sizePhoto(true));
+
 function card(l){
  const a=el('article',l.whale?'whale':''),head=el('div','head');
  if(l.photo){
-   const img=el('img','thumb');img.alt=t('cover')+' · '+title(l);img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-   const wrap=l.video?link(l.video,'thumb-link'):el('span','thumb-link');
-   wrap.append(img);head.append(wrap);img.onerror=()=>wrap.remove();img.src=l.photo;
+   const img=el('img','thumb');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+   const wrap=btn('',()=>openPhoto(l,wrap));wrap.className='thumb-link';
+   wrap.setAttribute('aria-haspopup','dialog');wrap.setAttribute('aria-controls','viewer');
+   label(wrap,t('openPhoto')+' · '+title(l));
+   const mark=el('span','thumb-mark');mark.setAttribute('aria-hidden','true');mark.append(icon('zoom'));
+   wrap.append(img,mark);head.append(wrap);img.onerror=()=>wrap.remove();img.src=l.photo;
  }
  const identity=el('div','identity');identity.append(el('h2','lot',title(l)));
  if(l.total!==null){
@@ -714,6 +840,7 @@ function chrome(){
  $('language').value=lang;$('currency').value=cur;
  document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=t(n.dataset.t)});
  label($('collapse'),t('collapse'));label($('back'),t('back'));label($('currency'),t('currency'));
+ label($('photoClose'),t('closePhoto'));label($('zoomIn'),t('zoomIn'));label($('zoomOut'),t('zoomOut'));
  $('q').placeholder=t('search');label($('q'),t('search'));label($('sort'),t('sort'));
  $('priceLabel').textContent=t('price')+' · '+sym();
  for(const [id,k] of [['min','from'],['max','to']]){
@@ -767,7 +894,7 @@ $('haptics').checked=read('haptics')!=='0';
 $('haptics').onchange=()=>{save('haptics',$('haptics').checked?'1':'0');if($('haptics').checked)haptic()};
 document.addEventListener('click',e=>{
  if(!e.isTrusted||!(e.target instanceof Element))return;
- const node=e.target.closest('button,a.btn,a.thumb-link,summary');
+ const node=e.target.closest('button,a.btn,summary');
  if(!node)return;
  haptic();
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&typeof node.animate==='function'){
